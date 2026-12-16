@@ -4,7 +4,10 @@
  * the homepage and the blog index. One row per post — title plus a
  * right-aligned tabular date — with the title carrying the bt-{slug}
  * view-transition name so it morphs into the article heading.
+ * Enhanced with a water-ink hover spotlight and desktop floating Morandi
+ * cover preview card.
  */
+import { getImage } from 'astro:assets';
 import type { BlogListItem } from '@/types/content';
 import type { Language } from '@/i18n/config';
 import { groupPostsByYear } from '@/shared/content/group-posts-by-year';
@@ -32,42 +35,58 @@ const foreignLangLabel = (post: BlogListItem): string | undefined => {
 
 const vtName = (slug: string) => `bt-${slug.replace(/[^a-zA-Z0-9]/g, '-')}`;
 
+const previewUrls = new Map<string, string>();
+for (const post of posts) {
+  const hero = post.data.heroImage;
+  if (hero && typeof hero === 'object') {
+    const thumb = await getImage({ src: hero, width: 440, format: 'webp' });
+    previewUrls.set(post.slug, thumb.src);
+  } else if (typeof hero === 'string' && hero.length > 0) {
+    previewUrls.set(post.slug, hero);
+  }
+}
+
 const yearGroups = groupPostsByYear(posts);
 
 const formatDay = (date: Date) =>
   `${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 ---
 
-<div>
+<div class="post-index-root" data-post-index>
   {
     yearGroups.map((group) => (
       <div class="mt-8 first:mt-0">
         <p class="year-label">{group.year}</p>
         <ul class="mt-2 list-none space-y-0 p-0">
-          {group.posts.map((post) => (
-            <li>
-              <a
-                href={blogHref(post)}
-                class="post-row group flex items-baseline justify-between gap-8 py-2 no-underline focus-ring"
-              >
-                <span class="flex min-w-0 items-baseline gap-2">
-                  <span
-                    class="post-title text-[0.9375rem] leading-relaxed text-zinc-900 transition-colors dark:text-zinc-100"
-                    style={`view-transition-name: ${vtName(post.slug)}`}
-                  >
-                    {post.data.title}
-                  </span>
-                  {foreignLangLabel(post) && <span class="lang-badge">{foreignLangLabel(post)}</span>}
-                </span>
-                <time
-                  datetime={post.data.pubDate.toISOString()}
-                  class="shrink-0 font-mono text-xs tabular-nums text-ink-tertiary"
+          {group.posts.map((post) => {
+            const previewSrc = previewUrls.get(post.slug);
+            return (
+              <li>
+                <a
+                  href={blogHref(post)}
+                  class="post-row group relative flex items-baseline justify-between gap-8 py-2 no-underline focus-ring"
+                  data-preview-src={previewSrc}
+                  data-preview-title={post.data.title}
                 >
-                  {formatDay(post.data.pubDate)}
-                </time>
-              </a>
-            </li>
-          ))}
+                  <span class="flex min-w-0 items-baseline gap-2">
+                    <span
+                      class="post-title text-[0.9375rem] leading-relaxed text-zinc-900 transition-[color,transform] duration-200 ease-out dark:text-zinc-100"
+                      style={`view-transition-name: ${vtName(post.slug)}`}
+                    >
+                      {post.data.title}
+                    </span>
+                    {foreignLangLabel(post) && <span class="lang-badge">{foreignLangLabel(post)}</span>}
+                  </span>
+                  <time
+                    datetime={post.data.pubDate.toISOString()}
+                    class="shrink-0 font-mono text-xs tabular-nums text-ink-tertiary transition-opacity duration-200"
+                  >
+                    {formatDay(post.data.pubDate)}
+                  </time>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </div>
     ))
@@ -82,9 +101,42 @@ const formatDay = (date: Date) =>
     color: var(--color-ink-tertiary);
   }
 
+  .post-row {
+    transition: opacity 200ms ease-out;
+  }
+
+  .post-row::before {
+    content: '';
+    position: absolute;
+    left: -0.75rem;
+    top: 50%;
+    width: 2px;
+    height: 0.9rem;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    opacity: 0;
+    transform: translate3d(-4px, -50%, 0);
+    transition:
+      opacity 180ms ease-out,
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .post-row:hover::before,
+  .post-row:focus-visible::before {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+  }
+
   .post-row:hover .post-title,
   .post-row:focus-visible .post-title {
     color: var(--color-accent);
+    transform: translateX(3px);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .post-index-root:has(.post-row:hover) .post-row:not(:hover) {
+      opacity: 0.38;
+    }
   }
 
   .lang-badge {
@@ -97,4 +149,57 @@ const formatDay = (date: Date) =>
     border-radius: 0.25rem;
     color: var(--color-ink-tertiary);
   }
+
+  :global(.post-preview-floating-card) {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 45;
+    pointer-events: none;
+    width: 220px;
+    aspect-ratio: 16 / 10;
+    padding: 6px;
+    border-radius: 10px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-object-raised);
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 160ms ease-out;
+  }
+
+  :global(.post-preview-floating-image) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+    outline: 1px solid rgb(0 0 0 / 0.1);
+    outline-offset: -1px;
+  }
+
+  :global(.dark .post-preview-floating-image) {
+    outline-color: rgb(255 255 255 / 0.1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-row,
+    .post-row::before,
+    .post-title {
+      transition: none;
+    }
+    .post-row:hover .post-title,
+    .post-row:focus-visible .post-title {
+      transform: none;
+    }
+    .post-index-root:has(.post-row:hover) .post-row:not(:hover) {
+      opacity: 1;
+    }
+  }
 </style>
+
+<script>
+  import { initPostIndexSpotlights } from './post-index-spotlight.client';
+
+  initPostIndexSpotlights();
+  document.addEventListener('astro:page-load', initPostIndexSpotlights);
+</script>

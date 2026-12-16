@@ -853,6 +853,29 @@ body {
   mix-blend-mode: normal;
 }
 
+/* ②-b 跨路由共享元素：顶栏青竹指示器滑行 & 首页项目卡封面飞入项目页 */
+::view-transition-group(nav-active-indicator) {
+  animation-duration: 340ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(nav-active-indicator),
+::view-transition-new(nav-active-indicator) {
+  animation-duration: 180ms;
+}
+
+::view-transition-group(project-hero-active) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(project-hero-active),
+::view-transition-new(project-hero-active) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  animation-duration: 320ms;
+}
+
 /* ③ 主题切换（ThemeToggle.client.tsx 挂载 .theme-switching）：整页统一交叉
       淡化——新快照在静止的旧快照之上淡入，无边界、无局部抢跑。
       a. 取消所有命名快照组（bt-* 文章标题），只保留 root，避免它们按

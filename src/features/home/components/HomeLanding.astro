@@ -60,26 +60,37 @@ const notes = {
     <div class="min-w-0">
       <h1 class="display-xl">{translate('home.hero.name')}</h1>
     </div>
-    <div class="shrink-0" aria-hidden="true">
-      <img
-        src="/images/home/mac-light.webp"
-        alt=""
-        width="488"
-        height="640"
-        loading="eager"
-        fetchpriority="high"
-        class="h-24 w-auto select-none rounded-xl sm:h-28 dark:hidden"
-        draggable="false"
-      />
-      <img
-        src="/images/home/mac-dark.webp"
-        alt=""
-        width="488"
-        height="640"
-        loading="eager"
-        class="hidden h-24 w-auto select-none rounded-xl sm:h-28 dark:block"
-        draggable="false"
-      />
+    <div class="relative shrink-0">
+      <button
+        type="button"
+        class="mac-toy focus-ring relative block cursor-pointer border-0 bg-transparent p-0"
+        data-mac-toy
+        aria-label="Macintosh"
+      >
+        <img
+          src="/images/home/mac-light.webp"
+          alt=""
+          width="488"
+          height="640"
+          loading="eager"
+          fetchpriority="high"
+          class="h-24 w-auto select-none rounded-xl sm:h-28 dark:hidden"
+          draggable="false"
+        />
+        <img
+          src="/images/home/mac-dark.webp"
+          alt=""
+          width="488"
+          height="640"
+          loading="eager"
+          class="hidden h-24 w-auto select-none rounded-xl sm:h-28 dark:block"
+          draggable="false"
+        />
+        <span class="mac-crt-overlay" aria-hidden="true">
+          <span class="mac-crt-scanline" />
+        </span>
+      </button>
+      <span class="mac-note hand-note" data-mac-note aria-live="polite" />
     </div>
   </div>
 
@@ -344,4 +355,105 @@ const notes = {
     margin-left: calc(50% - min(var(--container-stage), 100vw - 3rem) / 2);
   }
 
+  /* Macintosh 128K desk toy: CRT glow + scanline sweep + handwritten desk note */
+  .mac-toy {
+    border-radius: 0.75rem;
+    will-change: transform;
+  }
+  .mac-toy[data-booting='true'] img {
+    animation: mac-bounce 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mac-crt-overlay {
+    position: absolute;
+    top: 18.8%;
+    left: 19.5%;
+    width: 61%;
+    height: 31%;
+    border-radius: 4px;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .mac-toy[data-booting='true'] .mac-crt-overlay {
+    animation: mac-crt-flash 850ms ease-out;
+  }
+  .mac-crt-scanline {
+    position: absolute;
+    inset-inline: 0;
+    top: -35%;
+    height: 35%;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      oklch(0.95 0.05 155 / 0.55) 50%,
+      transparent 100%
+    );
+  }
+  .mac-toy[data-booting='true'] .mac-crt-scanline {
+    animation: mac-crt-scan 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mac-note {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    white-space: nowrap;
+    pointer-events: none;
+    font-size: 0.9375rem;
+    color: var(--color-cover-vermilion);
+    opacity: 0;
+    transform: translateY(4px) rotate(-2deg);
+    transition:
+      opacity 220ms ease-out,
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mac-note[data-visible='true'] {
+    opacity: 0.92;
+    transform: translateY(0) rotate(-2deg);
+  }
+  @keyframes mac-bounce {
+    0% { transform: scale(1); }
+    24% { transform: scale(0.92, 1.04); }
+    58% { transform: scale(1.04, 0.97); }
+    100% { transform: scale(1); }
+  }
+  @keyframes mac-crt-flash {
+    0% {
+      opacity: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    18% {
+      opacity: 1;
+      background: oklch(0.94 0.06 155 / 0.34);
+      box-shadow: 0 0 18px oklch(0.75 0.09 157 / 0.5);
+    }
+    100% {
+      opacity: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+  @keyframes mac-crt-scan {
+    from { transform: translateY(0%); }
+    to { transform: translateY(420%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mac-toy[data-booting='true'] img,
+    .mac-toy[data-booting='true'] .mac-crt-overlay,
+    .mac-toy[data-booting='true'] .mac-crt-scanline {
+      animation: none;
+    }
+    .mac-note {
+      transition: opacity 120ms ease;
+      transform: rotate(-2deg);
+    }
+  }
+
 </style>
+
+<script>
+  import { initMacEasterEgg } from '@/features/home/mac-easter-egg.client';
+
+  initMacEasterEgg();
+  document.addEventListener('astro:page-load', initMacEasterEgg);
+</script>
