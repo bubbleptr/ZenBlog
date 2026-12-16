@@ -1,6 +1,10 @@
 import { describe, expect, test, beforeEach, afterEach } from 'bun:test';
 import { Window } from 'happy-dom';
-import { initProjectDecks } from './project-deck.client';
+import {
+  computeNeighborSpread,
+  initProjectDecks,
+  prepareProjectHeroTransition,
+} from './project-deck.client';
 
 function rect(left: number, top: number, width: number, height: number) {
   return {
@@ -142,6 +146,72 @@ describe('project deck', () => {
 
       await sleep(600);
       expect(scrolls.length).toBe(count);
+    });
+  });
+
+  describe('neighbor spread & shared-element transition', () => {
+    test('computeNeighborSpread returns neutral values when idle or on hovered index', () => {
+      expect(computeNeighborSpread(1, null)).toEqual({ pushX: 0, pushRot: 0 });
+      expect(computeNeighborSpread(2, 2)).toEqual({ pushX: 0, pushRot: 0 });
+    });
+
+    test('computeNeighborSpread pushes immediate neighbors outward and decays with distance', () => {
+      const left1 = computeNeighborSpread(1, 2);
+      const right1 = computeNeighborSpread(3, 2);
+      const left2 = computeNeighborSpread(0, 2);
+
+      expect(left1.pushX).toBe(-34);
+      expect(left1.pushRot).toBe(-2.6);
+      expect(right1.pushX).toBe(34);
+      expect(right1.pushRot).toBe(2.6);
+      expect(Math.abs(left2.pushX)).toBeGreaterThan(0);
+      expect(Math.abs(left2.pushX)).toBeLessThan(Math.abs(left1.pushX));
+      expect(Math.abs(left2.pushRot)).toBeLessThan(Math.abs(left1.pushRot));
+    });
+
+    test('second click on lifted card marks deck-cover for transition and calls injected navigate', () => {
+      document.body.innerHTML = `
+        <div class="deck-stage" data-project-deck>
+          <span class="deck-anchor"></span>
+          <ul class="deck">
+            <li class="deck-item"><button class="deck-card" data-slug="pace" data-href="/zh/projects/#pace"><span class="deck-cover"></span></button></li>
+            <li class="deck-item"><button class="deck-card" data-slug="voily" data-href="/zh/projects/#voily"><span class="deck-cover"></span></button></li>
+            <li class="deck-item"><button class="deck-card" data-slug="piindex" data-href="/zh/projects/#piindex"><span class="deck-cover"></span></button></li>
+          </ul>
+        </div>`;
+
+      const localStage = document.querySelector<HTMLElement>('.deck-stage')!;
+      const localAnchor = localStage.querySelector<HTMLElement>('.deck-anchor')!;
+      const localItems = Array.from(localStage.querySelectorAll<HTMLElement>('.deck-item'));
+      const localCards = localItems.map((li) => li.querySelector<HTMLElement>('.deck-card')!);
+      localAnchor.getBoundingClientRect = () => rect(500, 100, 0, 0);
+      localItems.forEach((li, i) => {
+        li.getBoundingClientRect = () => rect(100 + i * 200, 300, 240, 320);
+      });
+
+      const navigated: string[] = [];
+      initProjectDecks({
+        navigate: (href) => navigated.push(href),
+      });
+      // Re-initializing (e.g. astro:page-load firing right after initial script) must be idempotent.
+      initProjectDecks({
+        navigate: (href) => navigated.push(href),
+      });
+
+      localCards[1].click(); // First click lifts the card.
+      expect(navigated).toEqual([]);
+
+      localCards[1].click(); // Second click navigates with hero transition.
+      expect(navigated).toEqual(['/zh/projects/#voily']);
+      const cover = localCards[1].querySelector<HTMLElement>('.deck-cover')!;
+      expect(cover.style.viewTransitionName).toBe('project-hero-active');
+
+      const nextDoc = new Window().document;
+      nextDoc.body.innerHTML = '<div data-project-hero="voily"></div>';
+      prepareProjectHeroTransition(nextDoc, 'voily');
+      expect(
+        nextDoc.querySelector<HTMLElement>('[data-project-hero="voily"]')?.style.viewTransitionName,
+      ).toBe('project-hero-active');
     });
   });
 });

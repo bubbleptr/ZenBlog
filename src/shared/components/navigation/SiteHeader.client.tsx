@@ -141,12 +141,24 @@ export default function SiteHeader({ currentPath, lang, t, localizedPaths }: Sit
               <a
                 key={item.key}
                 href={href}
-                className={`block px-2.5 py-2 transition-colors no-underline focus-ring ${
+                className={`group/nav relative block px-2.5 py-2 transition-colors no-underline focus-ring ${
                   active ? 'text-accent' : 'hover:text-accent'
                 }`}
                 aria-current={active ? 'page' : undefined}
               >
                 {item.label}
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-2.5 bottom-0.5 h-[2px] rounded-full bg-accent"
+                    style={{ viewTransitionName: 'nav-active-indicator' }}
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-2.5 bottom-0.5 h-[2px] origin-center scale-x-0 rounded-full bg-accent/30 transition-transform duration-200 ease-out group-hover/nav:scale-x-100 motion-reduce:transition-none"
+                  />
+                )}
               </a>
             );
           })}

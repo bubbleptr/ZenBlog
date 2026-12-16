@@ -2,12 +2,11 @@
 /**
  * Project deck (DESIGN.md v3 §5.1, decision in docs/design/decisions/project-deck.md).
  *
- * Objects on the desk: a fanned stack of project cards. Click lifts one
- * card to the top of the stage and the rest retreat beneath it while the
- * page scrolls to keep the whole arrangement centred in view; a second
- * click opens the project. Fewer than three projects falls back to the
- * plain grid, since a fan needs bodies to read as a stack. Rendered by
- * the home page's projects section.
+ * Objects on the desk: a fanned stack of project cards. Hovering spreads
+ * neighbors outward with physical 3D tilt; click lifts one card to the top
+ * of the stage while the rest retreat beneath it; a second click morphs the
+ * cover across routes into the Projects page. Fewer than three projects falls
+ * back to the plain grid.
  */
 import type { ProjectListItem } from '@/types/content';
 
@@ -35,23 +34,26 @@ const isDeck = n >= 3;
               type="button"
               class="deck-card focus-ring"
               data-cover={p.data.cover ?? 'ochre'}
+              data-slug={p.slug}
               data-href={href(p.slug)}
               aria-expanded="false"
             >
-              <span class="deck-cover">
-                {p.data.heroImage ? (
-                  <img src={p.data.heroImage} alt="" loading="lazy" decoding="async" />
-                ) : (
-                  <span class="deck-blank" />
-                )}
-              </span>
-              <span class="deck-meta">
-                <span class="deck-title">{p.data.title}</span>
-                {p.data.status && <span class="deck-status">{p.data.status}</span>}
-              </span>
-              <span class="deck-more">
-                <span class="deck-desc">{p.data.description}</span>
-                <span class="deck-cta">Open project →</span>
+              <span class="deck-card-inner">
+                <span class="deck-cover">
+                  {p.data.heroImage ? (
+                    <img src={p.data.heroImage} alt="" loading="lazy" decoding="async" />
+                  ) : (
+                    <span class="deck-blank" />
+                  )}
+                </span>
+                <span class="deck-meta">
+                  <span class="deck-title">{p.data.title}</span>
+                  {p.data.status && <span class="deck-status">{p.data.status}</span>}
+                </span>
+                <span class="deck-more">
+                  <span class="deck-desc">{p.data.description}</span>
+                  <span class="deck-cta">Open project →</span>
+                </span>
               </span>
             </button>
           </li>
@@ -107,7 +109,7 @@ const isDeck = n >= 3;
   .deck {
     list-style: none;
     margin: 0;
-    padding: 24px 0 72px;
+    padding: 28px 0 72px;
     display: flex;
     justify-content: center;
     align-items: flex-end;
@@ -129,20 +131,31 @@ const isDeck = n >= 3;
   .deck-card {
     display: block;
     width: 100%;
-    padding: 8px;
+    padding: 0;
     border: 0;
     border-radius: 14px;
-    background: var(--color-surface);
-    box-shadow: var(--shadow-object);
+    background: transparent;
     color: inherit;
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transform: rotate(var(--rot)) translateY(var(--dy));
+    transform: translateX(var(--push-x, 0px))
+      rotate(calc(var(--rot) + var(--push-rot, 0deg)))
+      translateY(var(--dy));
     transform-origin: 50% 100%;
-    transition:
-      transform 320ms cubic-bezier(0.32, 0.72, 0, 1),
-      box-shadow 320ms ease-out;
+    transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .deck-card-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 8px;
+    border-radius: 14px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-object);
+    transform-style: preserve-3d;
+    overflow: hidden;
+    transition: box-shadow 320ms ease-out;
   }
   .deck-cover {
     display: block;
@@ -238,18 +251,32 @@ const isDeck = n >= 3;
   [data-cover='indigo'] { --cover: var(--color-cover-indigo); }
   [data-cover='dai'] { --cover: var(--color-cover-dai); }
 
-  /* rest: hover only scales the card in place — z-index never changes on
-     hover, so overlapped corners don't swap layers mid-gesture */
+  /* rest: hovered card rises and straightens while neighbors fan outward */
   @media (hover: hover) and (pointer: fine) {
+    .deck-stage:not([data-open]) .deck-item[data-hovered] {
+      z-index: 80;
+    }
+    .deck-stage:not([data-open]) .deck-item[data-hovered] .deck-card,
     .deck-stage:not([data-open]) .deck-item:hover .deck-card {
-      transform: rotate(var(--rot)) translateY(var(--dy)) scale(1.05);
+      transform: translateX(0px) rotate(calc(var(--rot) * 0.35)) translateY(calc(var(--dy) - 22px)) scale(1.07);
+    }
+    .deck-stage:not([data-open]) .deck-item[data-hovered] .deck-card-inner,
+    .deck-stage:not([data-open]) .deck-item:hover .deck-card-inner {
+      box-shadow:
+        0 2px 4px oklch(0 0 0 / 0.08),
+        var(--sx, 0px) calc(16px + var(--sy, 0px)) 40px oklch(0 0 0 / 0.14);
+    }
+    :global(.dark) .deck-stage:not([data-open]) .deck-item[data-hovered] .deck-card-inner,
+    :global(.dark) .deck-stage:not([data-open]) .deck-item:hover .deck-card-inner {
       box-shadow: var(--shadow-object-raised);
     }
   }
   /* keyboard focus still raises the card so the ring isn't clipped by the next */
   .deck-stage:not([data-open]) .deck-item:focus-within { z-index: 100; }
   .deck-stage:not([data-open]) .deck-item:focus-within .deck-card {
-    transform: rotate(var(--rot)) translateY(var(--dy)) scale(1.05);
+    transform: translateX(0px) rotate(calc(var(--rot) * 0.35)) translateY(calc(var(--dy) - 22px)) scale(1.07);
+  }
+  .deck-stage:not([data-open]) .deck-item:focus-within .deck-card-inner {
     box-shadow: var(--shadow-object-raised);
   }
 
@@ -267,6 +294,13 @@ const isDeck = n >= 3;
     /* --lx/--ly: measured by the script from the card's slot to the anchor */
     transform: translate(var(--lx), var(--ly)) rotate(0deg) scale(var(--lift-scale));
     transform-origin: 0 0;
+  }
+  .deck-item[data-open] .deck-card-inner {
+    box-shadow:
+      0 2px 4px oklch(0 0 0 / 0.08),
+      var(--sx, 0px) calc(16px + var(--sy, 0px)) 40px oklch(0 0 0 / 0.14);
+  }
+  :global(.dark) .deck-item[data-open] .deck-card-inner {
     box-shadow: var(--shadow-object-raised);
   }
   .deck-item[data-open] .deck-more {
@@ -311,13 +345,16 @@ const isDeck = n >= 3;
 
   @media (prefers-reduced-motion: reduce) {
     .deck-item { animation: none; }
-    .deck-stage, .deck-card, .deck-more, .deck-hint { transition: none; }
+    .deck-stage, .deck-card, .deck-card-inner, .deck-more, .deck-hint {
+      transition: none;
+    }
   }
 </style>
 
 <script>
+  import { navigate } from 'astro:transitions/client';
   import { initProjectDecks } from './project-deck.client';
 
-  initProjectDecks();
-  document.addEventListener('astro:page-load', initProjectDecks);
+  initProjectDecks({ navigate });
+  document.addEventListener('astro:page-load', () => initProjectDecks({ navigate }));
 </script>
