@@ -42,4 +42,19 @@ describe('buildPhotographyImageVariants', () => {
       ].join(', '),
     );
   });
+
+  test('supports series subpaths under /photography/', () => {
+    const result = buildPhotographyImageVariants(
+      'https://cdn.ninthbit.org/photography/kyoto/01.jpg',
+    );
+
+    expect(result.src).toBe('https://cdn.ninthbit.org/photography/kyoto/01-w1600.webp');
+    expect(result.srcSet).toBe(
+      [
+        'https://cdn.ninthbit.org/photography/kyoto/01-w800.webp 800w',
+        'https://cdn.ninthbit.org/photography/kyoto/01-w1600.webp 1600w',
+      ].join(', '),
+    );
+    expect(result.originalSrc).toBe('https://cdn.ninthbit.org/photography/kyoto/01.jpg');
+  });
 });

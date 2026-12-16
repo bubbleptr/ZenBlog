@@ -17,7 +17,7 @@ const CDN_HOST = 'cdn.ninthbit.org';
 const DEFAULT_SRC_WIDTH: PhotographyDisplayWidth = 1600;
 
 /**
- * `/photography/foo.jpg` or `/photography/foo-w1600.webp` → `/photography/foo`
+ * `/photography/foo.jpg` or `/photography/kyoto/01-w1600.webp` → `/photography/foo` or `/photography/kyoto/01`
  */
 function photographyStemFromPathname(pathname: string): string | null {
   const decoded = decodeURIComponent(pathname);
@@ -25,10 +25,14 @@ function photographyStemFromPathname(pathname: string): string | null {
     return null;
   }
 
-  const fileName = decoded.slice('/photography/'.length);
-  if (!fileName || fileName.includes('/')) {
+  const relativePath = decoded.slice('/photography/'.length).replace(/^\/+/, '');
+  if (!relativePath || relativePath.endsWith('/')) {
     return null;
   }
+
+  const lastSlash = relativePath.lastIndexOf('/');
+  const dirPart = lastSlash >= 0 ? relativePath.slice(0, lastSlash + 1) : '';
+  const fileName = lastSlash >= 0 ? relativePath.slice(lastSlash + 1) : relativePath;
 
   const withoutExt = fileName.replace(/\.[^.]+$/, '');
   const stemName = withoutExt.replace(/-w\d+$/i, '');
@@ -36,7 +40,7 @@ function photographyStemFromPathname(pathname: string): string | null {
     return null;
   }
 
-  return `/photography/${stemName}`;
+  return `/photography/${dirPart}${stemName}`;
 }
 
 function buildVariantUrl(origin: string, stem: string, width: PhotographyDisplayWidth): string {

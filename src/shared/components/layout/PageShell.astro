@@ -16,6 +16,7 @@ interface Props {
   localizedPaths?: Partial<Record<Language, string>>;
   mainClass?: string;
   bodyClass?: string;
+  showHeader?: boolean;
   showFooter?: boolean;
 }
 
@@ -28,6 +29,7 @@ const {
   localizedPaths,
   mainClass = 'relative z-10',
   bodyClass = 'bg-paper transition-colors duration-500',
+  showHeader = true,
   showFooter = true,
 } = Astro.props;
 
@@ -42,7 +44,17 @@ const normalizedCurrentPath = withTrailingSlash(currentPath);
     <slot name="head" />
   </head>
   <body class={bodyClass}>
-    <SiteHeader client:load currentPath={normalizedCurrentPath} lang={lang} t={t} localizedPaths={localizedPaths} />
+    {
+      showHeader && (
+        <SiteHeader
+          client:load
+          currentPath={normalizedCurrentPath}
+          lang={lang}
+          t={t}
+          localizedPaths={localizedPaths}
+        />
+      )
+    }
     <main class={mainClass}>
       <slot />
     </main>
