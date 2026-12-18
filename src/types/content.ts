@@ -52,20 +52,60 @@ export interface PhotoExif {
   iso?: number;
 }
 
+export type PhotographyCoverPreset =
+  | 'mist'
+  | 'morning'
+  | 'dusk'
+  | 'sea'
+  | 'moss'
+  | 'rain'
+  | 'coast'
+  | 'silver'
+  | 'sunset'
+  | 'snow';
+
+export interface PhotographyCoverConfig {
+  preset?: PhotographyCoverPreset;
+  gradient?: string[];
+  ink?: 'light' | 'dark';
+}
+
+export type PhotographySpreadHint = 'auto' | 'hero' | 'panoramic' | 'bleed' | 'inset';
+
 export interface PhotographyPhotoItem {
+  title?: string;
+  caption?: string;
+  location?: string;
+  shotDate?: Date;
+  spread?: PhotographySpreadHint;
+  /** Display src (WebP variant when available). */
+  imageSrc: string;
+  /** Responsive srcset for display variants; omit when unavailable. */
+  imageSrcSet?: string;
+  /** Full-resolution original CDN URL. */
+  imageOriginalSrc?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  exif?: PhotoExif;
+}
+
+export interface PhotographyBookSummary {
   slug: string;
-  data: {
-    title: string;
-    location?: string;
-    shotDate: Date;
-    /** Display src (WebP variant when available). */
-    imageSrc: string;
-    /** Responsive srcset for display variants; omit when unavailable. */
-    imageSrcSet?: string;
-    /** Full-resolution original CDN URL. */
-    imageOriginalSrc?: string;
-    imageWidth?: number;
-    imageHeight?: number;
-    exif?: PhotoExif;
-  };
+  issue: number;
+  title: string;
+  /** Alternate locale title for bilingual cover pairing when different from title. */
+  secondaryTitle?: string;
+  theme?: string;
+  note?: string;
+  location?: string;
+  dateRangeStart: Date;
+  dateRangeEnd?: Date;
+  dateRangeLabel: string;
+  cover: PhotographyCoverConfig;
+  photoCount: number;
+  previewImageSrc?: string;
+}
+
+export interface PhotographyBookDetail extends PhotographyBookSummary {
+  photos: PhotographyPhotoItem[];
 }

@@ -1,0 +1,288 @@
+/* Photography Bookshelf, Magazine Spread Reader & Darkroom Styles */
+
+@layer components {
+  .photo-shelf-canvas {
+    perspective: 4200px;
+    perspective-origin: 50% 45%;
+  }
+
+  .photo-book-3d {
+    --book-depth: 14px;
+    position: relative;
+    width: clamp(210px, 20vw, 256px);
+    aspect-ratio: 200 / 260;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .photo-book-back {
+    position: absolute;
+    inset: 0;
+    transform: translateZ(calc(var(--book-depth) * -1));
+    border-radius: 2px 4px 4px 2px;
+    box-shadow: -8px 22px 32px rgb(0 0 0 / 0.14);
+  }
+
+  .dark .photo-book-back {
+    box-shadow: -8px 24px 36px rgb(0 0 0 / 0.55);
+  }
+
+  .photo-book-cover {
+    position: relative;
+    border-radius: 2px 4px 4px 2px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    box-shadow:
+      0 2px 6px oklch(0 0 0 / 0.08),
+      0 14px 30px oklch(0 0 0 / 0.1);
+    outline: 1px solid rgb(0 0 0 / 0.08);
+    outline-offset: -1px;
+  }
+
+  .photo-book-3d .photo-book-cover {
+    width: 100%;
+    height: 100%;
+  }
+
+  .dark .photo-book-cover {
+    box-shadow:
+      0 4px 12px oklch(0 0 0 / 0.4),
+      0 18px 36px oklch(0 0 0 / 0.45);
+    outline-color: rgb(255 255 255 / 0.14);
+  }
+
+  /* Subtle left spine crease on the front cover */
+  .photo-book-cover::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 12px;
+    background: linear-gradient(
+      90deg,
+      rgb(0 0 0 / 0.16) 0%,
+      rgb(255 255 255 / 0.18) 28%,
+      rgb(0 0 0 / 0.05) 55%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Matte art-paper sheen */
+  .photo-book-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      120% 90% at 15% 10%,
+      rgb(255 255 255 / 0.14) 0%,
+      transparent 55%,
+      rgb(0 0 0 / 0.06) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* 3D left spine connecting z=0 to z=-depth */
+  .photo-book-thickness {
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    left: 0;
+    width: var(--book-depth);
+    transform-origin: left center;
+    transform: rotateY(90deg);
+    border-radius: 1px 0 0 1px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  }
+
+  /* 3D top paper-block edge visible from elevated orthographic camera */
+  .photo-book-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--book-depth);
+    transform-origin: top center;
+    transform: rotateX(-90deg);
+    background: repeating-linear-gradient(
+      0deg,
+      #e7e4de 0px,
+      #e7e4de 1.5px,
+      #dcd8d0 1.5px,
+      #dcd8d0 3px
+    );
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+
+  .dark .photo-book-top {
+    background: repeating-linear-gradient(
+      0deg,
+      #353431 0px,
+      #353431 1.5px,
+      #2a2927 1.5px,
+      #2a2927 3px
+    );
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  /* Soft paper-block right thickness edge */
+  .photo-book-pages {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: var(--book-depth);
+    transform-origin: right center;
+    transform: rotateY(-90deg);
+    background: repeating-linear-gradient(
+      90deg,
+      #e7e4de 0px,
+      #e7e4de 1px,
+      #dad6ce 1px,
+      #dad6ce 2px
+    );
+  }
+
+  .dark .photo-book-pages {
+    background: repeating-linear-gradient(
+      90deg,
+      #343330 0px,
+      #343330 1px,
+      #272624 1px,
+      #272624 2px
+    );
+  }
+
+  /* Open magazine spread */
+  .photo-spread-stage {
+    perspective: 2400px;
+  }
+
+  .photo-spread-book {
+    position: relative;
+    width: min(100%, 1120px, calc((100dvh - 8.5rem) * 400 / 260));
+    aspect-ratio: 400 / 260;
+    background: #fffefa;
+    border-radius: 3px;
+    box-shadow:
+      /* Stepped multi-page edge stack */
+      0 1px 0 0 #eae7df,
+      0 2px 0 0 #e0ddd4,
+      -3px 2px 0 -1px #f3f0e8,
+      3px 2px 0 -1px #f3f0e8,
+      /* Studio desk contact shadow */ 0 16px 42px -12px rgb(0 0 0 / 0.16),
+      0 4px 12px -2px rgb(0 0 0 / 0.08);
+    outline: 1px solid rgb(0 0 0 / 0.07);
+    transform-style: preserve-3d;
+  }
+
+  .dark .photo-spread-book {
+    background: #1f1f1d;
+    box-shadow:
+      0 1px 0 0 #2a2a27,
+      0 2px 0 0 #232320,
+      -3px 2px 0 -1px #272724,
+      3px 2px 0 -1px #272724,
+      0 24px 52px -12px rgb(0 0 0 / 0.6);
+    outline-color: rgb(255 255 255 / 0.1);
+  }
+
+  /* Center spine crease & gutter shading over the whole spread */
+  .photo-spread-gutter {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 25;
+    background: linear-gradient(
+      90deg,
+      transparent 45%,
+      rgb(0 0 0 / 0.025) 48%,
+      rgb(0 0 0 / 0.11) 49.9%,
+      rgb(255 255 255 / 0.08) 50.1%,
+      rgb(0 0 0 / 0.045) 52%,
+      transparent 55%
+    );
+  }
+
+  .dark .photo-spread-gutter {
+    background: linear-gradient(
+      90deg,
+      transparent 45%,
+      rgb(0 0 0 / 0.12) 48%,
+      rgb(0 0 0 / 0.42) 49.9%,
+      rgb(255 255 255 / 0.06) 50.1%,
+      rgb(0 0 0 / 0.18) 52%,
+      transparent 55%
+    );
+  }
+
+  /* 3D spine-pivoted page turn leaf */
+  .photo-flip-leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    transform-style: preserve-3d;
+    z-index: 20;
+    pointer-events: none;
+  }
+
+  .photo-flip-leaf--forward {
+    left: 50%;
+    transform-origin: left center;
+    animation: photo-turn-forward 470ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  }
+
+  .photo-flip-leaf--backward {
+    left: 0;
+    transform-origin: right center;
+    animation: photo-turn-backward 470ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+  }
+
+  .photo-flip-face {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    background: #fffefa;
+  }
+
+  .dark .photo-flip-face {
+    background: #1f1f1d;
+  }
+
+  .photo-flip-face--back-forward {
+    transform: rotateY(180deg);
+  }
+
+  .photo-flip-face--back-backward {
+    transform: rotateY(-180deg);
+  }
+
+  @keyframes photo-turn-forward {
+    0% {
+      transform: rotateY(0deg);
+    }
+    100% {
+      transform: rotateY(-180deg);
+    }
+  }
+
+  @keyframes photo-turn-backward {
+    0% {
+      transform: rotateY(0deg);
+    }
+    100% {
+      transform: rotateY(180deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .photo-flip-leaf--forward,
+    .photo-flip-leaf--backward {
+      animation: none;
+      display: none;
+    }
+  }
+}

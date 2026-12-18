@@ -48,36 +48,68 @@ const projects = defineCollection({
     }),
 });
 
+const localizedText = z.object({
+  en: z.string(),
+  zh: z.string(),
+});
+
+const photoExifSchema = z.object({
+  brand: z.string().optional(),
+  model: z.string().optional(),
+  lens: z.string().optional(),
+  focalLength: z.string().optional(),
+  aperture: z.string().optional(),
+  shutterSpeed: z.string().optional(),
+  iso: z.number().int().positive().optional(),
+});
+
 const photography = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/photography' }),
   schema: ({ image }) =>
     z.object({
-      title: z.object({
-        en: z.string(),
-        zh: z.string(),
+      issue: z.number().int().positive(),
+      title: localizedText,
+      theme: localizedText.optional(),
+      note: localizedText.optional(),
+      location: localizedText.optional(),
+      dateRange: z.object({
+        start: z.coerce.date(),
+        end: z.coerce.date().optional(),
       }),
-      location: z
-        .object({
-          en: z.string(),
-          zh: z.string(),
-        })
-        .optional(),
-      shotDate: z.coerce.date(),
-      image: z.union([image(), z.string().url()]),
-      imageWidth: z.number().int().positive().optional(),
-      imageHeight: z.number().int().positive().optional(),
+      cover: z.object({
+        preset: z
+          .enum([
+            'mist',
+            'morning',
+            'dusk',
+            'sea',
+            'moss',
+            'rain',
+            'coast',
+            'silver',
+            'sunset',
+            'snow',
+          ])
+          .optional(),
+        gradient: z.array(z.string()).min(2).max(5).optional(),
+        ink: z.enum(['light', 'dark']).optional(),
+      }),
       order: z.number().optional(),
-      exif: z
-        .object({
-          brand: z.string().optional(),
-          model: z.string().optional(),
-          lens: z.string().optional(),
-          focalLength: z.string().optional(),
-          aperture: z.string().optional(),
-          shutterSpeed: z.string().optional(),
-          iso: z.number().int().positive().optional(),
-        })
-        .optional(),
+      photos: z
+        .array(
+          z.object({
+            image: z.union([image(), z.string().url()]),
+            width: z.number().int().positive().optional(),
+            height: z.number().int().positive().optional(),
+            title: localizedText.optional(),
+            caption: localizedText.optional(),
+            location: localizedText.optional(),
+            shotDate: z.coerce.date().optional(),
+            spread: z.enum(['auto', 'hero', 'panoramic', 'bleed', 'inset']).optional(),
+            exif: photoExifSchema.optional(),
+          }),
+        )
+        .default([]),
     }),
 });
 

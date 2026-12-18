@@ -1,13 +1,13 @@
 ---
 import { SITE_TITLE } from '@/consts';
-import { PhotographyGallery } from '@/features/photography';
-import { getPhotographyDateGroups } from '@/features/photography/server';
+import { BookshelfStage } from '@/features/photography';
+import { getPhotographyBooks } from '@/features/photography/server';
 import PageShell from '@/shared/components/layout/PageShell.astro';
 import { getTranslationDictionary } from '@/shared/i18n/types';
 
 const lang = 'zh' as const;
 const t = getTranslationDictionary(lang);
-const groups = await getPhotographyDateGroups(lang);
+const books = await getPhotographyBooks(lang);
 ---
 
 <PageShell
@@ -15,19 +15,7 @@ const groups = await getPhotographyDateGroups(lang);
   title={`${t['nav.photography']} | ${SITE_TITLE}`}
   description={t['photography.description']}
   currentPath="/zh/photography"
+  showFooter={false}
 >
-  <div class="pb-24 pt-16 sm:pt-20">
-    <header class="mx-auto max-w-content px-6">
-      <h1 class="display-lg">
-        {t['photography.title']}
-      </h1>
-      <p class="mt-3 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
-        {t['photography.description']}
-      </p>
-    </header>
-    {/* Deliberate breakout: gallery runs wider than the max-w-content text column */}
-    <div class="mt-14 mx-auto max-w-6xl px-6">
-      <PhotographyGallery client:load groups={groups} t={t} />
-    </div>
-  </div>
+  <BookshelfStage client:load books={books} bookBaseHref="/zh/photography" lang={lang} t={t} />
 </PageShell>

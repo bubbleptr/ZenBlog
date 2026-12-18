@@ -1,0 +1,49 @@
+---
+import { SITE_TITLE } from '@/consts';
+import { BookReader, composeBookSpreads } from '@/features/photography';
+import { getPhotographyBookBySlug, getPhotographyBookSlugs } from '@/features/photography/server';
+import PageShell from '@/shared/components/layout/PageShell.astro';
+import { getTranslationDictionary } from '@/shared/i18n/types';
+import { withTrailingSlash } from '@/shared/urls';
+
+export async function getStaticPaths() {
+  const slugs = await getPhotographyBookSlugs();
+  return slugs.map((slug) => ({ params: { slug } }));
+}
+
+const lang = 'en' as const;
+const t = getTranslationDictionary(lang);
+const { slug } = Astro.params;
+
+const book = slug ? await getPhotographyBookBySlug(slug, lang) : null;
+if (!book) {
+  return Astro.redirect('/photography/');
+}
+
+const { spreads, photoToSpreadIndex } = composeBookSpreads(book);
+const shelfHref = withTrailingSlash('/photography');
+const localizedPaths = {
+  en: withTrailingSlash(`/photography/${book.slug}`),
+  zh: withTrailingSlash(`/zh/photography/${book.slug}`),
+};
+---
+
+<PageShell
+  lang={lang}
+  title={`${book.title} · ${t['nav.photography']} | ${SITE_TITLE}`}
+  description={book.theme ?? book.location ?? t['photography.description']}
+  currentPath={`/photography/${book.slug}`}
+  localizedPaths={localizedPaths}
+  showHeader={false}
+  showFooter={false}
+>
+  <BookReader
+    client:load
+    book={book}
+    spreads={spreads}
+    photoToSpreadIndex={photoToSpreadIndex}
+    shelfHref={shelfHref}
+    lang={lang}
+    t={t}
+  />
+</PageShell>
