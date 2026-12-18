@@ -32,7 +32,7 @@ describe('ImageWithSkeleton', () => {
     await act(async () => {
       root.render(
         createElement(ImageWithSkeleton, {
-          src: 'https://cdn.ninthbit.org/photography/xixi-wetland-01-w800.webp',
+          src: 'https://cdn.kieran.build/photography/xixi-wetland-01-w800.webp',
           alt: 'Xixi Wetland',
           className: 'object-cover',
         }),
@@ -56,7 +56,7 @@ describe('ImageWithSkeleton', () => {
     await act(async () => {
       root.render(
         createElement(ImageWithSkeleton, {
-          src: 'https://cdn.ninthbit.org/missing.webp',
+          src: 'https://cdn.kieran.build/missing.webp',
           alt: 'Missing',
         }),
       );
@@ -76,7 +76,7 @@ describe('ImageWithSkeleton', () => {
     await act(async () => {
       root.render(
         createElement(ImageWithSkeleton, {
-          src: 'https://cdn.ninthbit.org/photography/xixi-wetland-01-w800.webp',
+          src: 'https://cdn.kieran.build/photography/xixi-wetland-01-w800.webp',
           alt: 'Xixi',
           onStatusChange: (status) => {
             statuses.push(status);

@@ -15,7 +15,7 @@ dateRange:
 cover:
   preset: moss
 photos:
-  - image: https://cdn.ninthbit.org/photography/xixi-wetland-01.jpg
+  - image: https://cdn.kieran.build/photography/xixi-wetland-01.jpg
     width: 6048
     height: 4032
     title:
@@ -34,7 +34,7 @@ photos:
       aperture: f/14
       shutterSpeed: 1/15s
       iso: 100
-  - image: https://cdn.ninthbit.org/photography/xixi-wetland-02.jpg
+  - image: https://cdn.kieran.build/photography/xixi-wetland-02.jpg
     width: 6048
     height: 4032
     title:
@@ -53,7 +53,7 @@ photos:
       aperture: f/16
       shutterSpeed: 1/15s
       iso: 100
-  - image: https://cdn.ninthbit.org/photography/xixi-wetland-03.jpg
+  - image: https://cdn.kieran.build/photography/xixi-wetland-03.jpg
     width: 6048
     height: 4032
     title:

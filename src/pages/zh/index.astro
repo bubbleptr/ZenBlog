@@ -5,6 +5,7 @@ import { HomeLanding } from '@/features/home';
 import { getUnifiedBlogList } from '@/features/blog/server';
 import { getProjectsForHome } from '@/features/projects/server/queries.server';
 import PageShell from '@/shared/components/layout/PageShell.astro';
+import { AVATAR_URL } from '@/shared/constants/cdn.mjs';
 import { getTranslationDictionary } from '@/shared/i18n/types';
 
 const lang = 'zh' as const;
@@ -16,7 +17,7 @@ const [homePosts, homeProjects] = await Promise.all([
 ---
 
 <PageShell lang={lang} title={SITE_TITLE} description={SITE_DESCRIPTION} currentPath="/zh">
-  <link slot="head" rel="preload" as="image" href="https://cdn.ninthbit.org/avatar.jpg" />
+  <link slot="head" rel="preload" as="image" href={AVATAR_URL} />
   <DappledLight />
   <HomeLanding posts={homePosts} projects={homeProjects} lang={lang} t={t} />
 </PageShell>

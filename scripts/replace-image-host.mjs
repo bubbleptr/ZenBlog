@@ -23,7 +23,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`\n用法:\n  node scripts/replace-image-host.mjs --to-host=<host> [可选参数]\n\n可选参数:\n  --content-dir=src/content   要扫描的目录（默认: ${DEFAULT_CONTENT_DIR}）\n  --from-host=cdn.gooo.ai     旧域名（默认: ${DEFAULT_FROM_HOST}）\n  --to-host=img.example.com   新域名（必填）\n  --apply                     写入文件；默认只预览\n  --help                      查看帮助\n\n示例:\n  node scripts/replace-image-host.mjs --to-host=img.ninthbit.org\n  node scripts/replace-image-host.mjs --to-host=img.ninthbit.org --apply\n`);
+  console.log(`\n用法:\n  node scripts/replace-image-host.mjs --to-host=<host> [可选参数]\n\n可选参数:\n  --content-dir=src/content   要扫描的目录（默认: ${DEFAULT_CONTENT_DIR}）\n  --from-host=cdn.gooo.ai     旧域名（默认: ${DEFAULT_FROM_HOST}）\n  --to-host=img.example.com   新域名（必填）\n  --apply                     写入文件；默认只预览\n  --help                      查看帮助\n\n示例:\n  node scripts/replace-image-host.mjs --to-host=cdn.kieran.build\n  node scripts/replace-image-host.mjs --to-host=cdn.kieran.build --apply\n`);
 }
 
 function escapeRegExp(str) {

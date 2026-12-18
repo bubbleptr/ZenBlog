@@ -8,7 +8,7 @@ ZenBlog 是一个基于 Astro 6 + React 19 + Tailwind CSS 4 的个人博客与�
 
 **站点标题：** Kieran Zhang
 **网站域名：** https://kieran.build
-**图片 CDN：** https://cdn.ninthbit.org（Cloudflare R2）
+**图片 CDN：** https://cdn.kieran.build（Cloudflare R2）
 
 ## 常用命令
 
