@@ -6,6 +6,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath } from 'url';
 import path from 'path';
+import { CDN_HOST } from './src/shared/constants/cdn.mjs';
 import { stripLeadingHeadingOne } from './src/remark/strip-leading-heading-one.mjs';
 import { anchorHeadings } from './src/rehype/anchor-headings.mjs';
 import remarkMath from 'remark-math';
@@ -38,7 +39,7 @@ export default defineConfig({
     }
   },
   image: {
-    domains: ['gravatar.com', 'cdn.ninthbit.org', 'opengraph.githubassets.com'],
+    domains: ['gravatar.com', CDN_HOST, 'opengraph.githubassets.com'],
   },
   markdown: {
     // The custom processor handles .md; the top-level shikiConfig is what

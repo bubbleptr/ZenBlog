@@ -8,8 +8,8 @@ function makePhoto(
 ): PhotographyPhotoItem {
   return {
     title: `Photo ${index}`,
-    imageSrc: `https://cdn.ninthbit.org/photography/sample-${index}-w1600.webp`,
-    imageOriginalSrc: `https://cdn.ninthbit.org/photography/sample-${index}.jpg`,
+    imageSrc: `https://cdn.kieran.build/photography/sample-${index}-w1600.webp`,
+    imageOriginalSrc: `https://cdn.kieran.build/photography/sample-${index}.jpg`,
     imageWidth: 1600,
     imageHeight: 1067,
     ...overrides,

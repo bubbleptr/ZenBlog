@@ -15,7 +15,7 @@ dateRange:
 cover:
   preset: morning
 photos:
-  - image: https://cdn.ninthbit.org/photography/faxisi-temple-01.jpg
+  - image: https://cdn.kieran.build/photography/faxisi-temple-01.jpg
     width: 6048
     height: 4032
     title:
@@ -34,7 +34,7 @@ photos:
       aperture: f/4
       shutterSpeed: 1/3200s
       iso: 200
-  - image: https://cdn.ninthbit.org/photography/faxisi-temple-02.jpg
+  - image: https://cdn.kieran.build/photography/faxisi-temple-02.jpg
     width: 6048
     height: 4032
     title:
@@ -53,7 +53,7 @@ photos:
       aperture: f/4
       shutterSpeed: 1/1600s
       iso: 200
-  - image: https://cdn.ninthbit.org/photography/faxisi-temple-03.jpg
+  - image: https://cdn.kieran.build/photography/faxisi-temple-03.jpg
     width: 6048
     height: 4032
     title:

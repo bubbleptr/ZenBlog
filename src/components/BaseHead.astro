@@ -7,6 +7,7 @@ import "@/styles/desk-fonts.css";
 // 1. 引入 ClientRouter (Astro 5.0+)
 import { ClientRouter } from "astro:transitions";
 import OGMeta from "@/components/OGMeta.astro";
+import { CDN_ORIGIN } from "@/shared/constants/cdn.mjs";
 
 interface Props {
   title: string;
@@ -44,7 +45,7 @@ const { title, description, slug } = Astro.props;
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <!-- CDN：头像、摄影图片 -->
-<link rel="preconnect" href="https://cdn.ninthbit.org" />
+<link rel="preconnect" href={CDN_ORIGIN} />
 <link
   rel="preload"
   href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"

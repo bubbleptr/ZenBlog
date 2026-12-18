@@ -7,18 +7,18 @@ import {
 describe('buildPhotographyImageVariants', () => {
   test('maps a CDN original JPG to WebP display variants with srcset', () => {
     const result = buildPhotographyImageVariants(
-      'https://cdn.ninthbit.org/photography/xixi-wetland-01.jpg',
+      'https://cdn.kieran.build/photography/xixi-wetland-01.jpg',
     );
 
-    expect(result.src).toBe('https://cdn.ninthbit.org/photography/xixi-wetland-01-w1600.webp');
+    expect(result.src).toBe('https://cdn.kieran.build/photography/xixi-wetland-01-w1600.webp');
     expect(result.srcSet).toBe(
       [
-        'https://cdn.ninthbit.org/photography/xixi-wetland-01-w800.webp 800w',
-        'https://cdn.ninthbit.org/photography/xixi-wetland-01-w1600.webp 1600w',
+        'https://cdn.kieran.build/photography/xixi-wetland-01-w800.webp 800w',
+        'https://cdn.kieran.build/photography/xixi-wetland-01-w1600.webp 1600w',
       ].join(', '),
     );
     expect(result.widths).toEqual([...PHOTOGRAPHY_DISPLAY_WIDTHS]);
-    expect(result.originalSrc).toBe('https://cdn.ninthbit.org/photography/xixi-wetland-01.jpg');
+    expect(result.originalSrc).toBe('https://cdn.kieran.build/photography/xixi-wetland-01.jpg');
   });
 
   test('leaves non-CDN URLs unchanged so local/dev assets still work', () => {
@@ -31,30 +31,30 @@ describe('buildPhotographyImageVariants', () => {
 
   test('is idempotent when given an already-variant URL', () => {
     const result = buildPhotographyImageVariants(
-      'https://cdn.ninthbit.org/photography/xixi-wetland-01-w1600.webp',
+      'https://cdn.kieran.build/photography/xixi-wetland-01-w1600.webp',
     );
 
-    expect(result.src).toBe('https://cdn.ninthbit.org/photography/xixi-wetland-01-w1600.webp');
+    expect(result.src).toBe('https://cdn.kieran.build/photography/xixi-wetland-01-w1600.webp');
     expect(result.srcSet).toBe(
       [
-        'https://cdn.ninthbit.org/photography/xixi-wetland-01-w800.webp 800w',
-        'https://cdn.ninthbit.org/photography/xixi-wetland-01-w1600.webp 1600w',
+        'https://cdn.kieran.build/photography/xixi-wetland-01-w800.webp 800w',
+        'https://cdn.kieran.build/photography/xixi-wetland-01-w1600.webp 1600w',
       ].join(', '),
     );
   });
 
   test('supports series subpaths under /photography/', () => {
     const result = buildPhotographyImageVariants(
-      'https://cdn.ninthbit.org/photography/kyoto/01.jpg',
+      'https://cdn.kieran.build/photography/kyoto/01.jpg',
     );
 
-    expect(result.src).toBe('https://cdn.ninthbit.org/photography/kyoto/01-w1600.webp');
+    expect(result.src).toBe('https://cdn.kieran.build/photography/kyoto/01-w1600.webp');
     expect(result.srcSet).toBe(
       [
-        'https://cdn.ninthbit.org/photography/kyoto/01-w800.webp 800w',
-        'https://cdn.ninthbit.org/photography/kyoto/01-w1600.webp 1600w',
+        'https://cdn.kieran.build/photography/kyoto/01-w800.webp 800w',
+        'https://cdn.kieran.build/photography/kyoto/01-w1600.webp 1600w',
       ].join(', '),
     );
-    expect(result.originalSrc).toBe('https://cdn.ninthbit.org/photography/kyoto/01.jpg');
+    expect(result.originalSrc).toBe('https://cdn.kieran.build/photography/kyoto/01.jpg');
   });
 });

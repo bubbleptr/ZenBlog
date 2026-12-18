@@ -1,3 +1,5 @@
+import { CDN_HOST } from '@/shared/constants/cdn.mjs';
+
 /** Display widths for photography grid/home previews (not full-res originals). */
 export const PHOTOGRAPHY_DISPLAY_WIDTHS = [800, 1600] as const;
 
@@ -13,7 +15,6 @@ export interface PhotographyImageVariants {
   originalSrc: string;
 }
 
-const CDN_HOST = 'cdn.ninthbit.org';
 const DEFAULT_SRC_WIDTH: PhotographyDisplayWidth = 1600;
 
 /**

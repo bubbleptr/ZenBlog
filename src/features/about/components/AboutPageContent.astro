@@ -6,6 +6,7 @@
  */
 import type { TranslationDictionary } from '@/shared/i18n/types';
 import type { Language } from '@/i18n/config';
+import { AVATAR_URL } from '@/shared/constants/cdn.mjs';
 import { getAboutContent, getAboutSocialLinks } from '@/features/about/content';
 
 interface Props {
@@ -16,7 +17,6 @@ interface Props {
 const { t, lang } = Astro.props;
 const isZh = lang === 'zh';
 
-const AVATAR_URL = 'https://cdn.ninthbit.org/avatar.jpg';
 const { reading } = getAboutContent(lang);
 const socialLinks = getAboutSocialLinks();
 ---

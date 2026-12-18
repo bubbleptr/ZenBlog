@@ -14,8 +14,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
+import { CDN_HOST, CDN_ORIGIN } from '../src/shared/constants/cdn.mjs';
 
-const CDN_ORIGIN = 'https://cdn.ninthbit.org';
 const CONTENT_DIR = 'src/content/photography';
 const WIDTHS = [800, 1600];
 const DEFAULT_BUCKET = 'blog-images';
@@ -87,7 +87,7 @@ async function listPhotographyImageUrls(contentDir) {
 
 function stemFromCdnUrl(urlString) {
   const url = new URL(urlString);
-  if (url.host !== 'cdn.ninthbit.org') {
+  if (url.host !== CDN_HOST) {
     throw new Error(`非 CDN 图片，跳过: ${urlString}`);
   }
   const pathname = decodeURIComponent(url.pathname);
