@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:arch": "node scripts/check-architecture.mjs",
+    "check:nav": "bun scripts/check-navigation.mjs",
     "test": "bun test",
     "new:post": "node scripts/create-post.mjs",
     "new:project": "node scripts/create-project.mjs",

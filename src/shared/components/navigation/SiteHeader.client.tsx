@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import type { Language } from '@/i18n/config';
 import type { TranslationDictionary } from '@/shared/i18n/types';
+import { withTrailingSlash } from '@/shared/urls';
 import LanguageSwitcher from './LanguageSwitcher.client';
 import ThemeToggle from '@/shared/components/theme/ThemeToggle.client';
 import MobileNavMenu from './MobileNavMenu.client';
@@ -70,11 +71,9 @@ export default function SiteHeader({ currentPath, lang, t, localizedPaths }: Sit
     };
   }, [isHome]);
 
-  const homeHref = lang === 'zh' ? '/zh' : '/';
-
   const getHref = (item: NavItemKey) => {
-    if (item === 'home') return homeHref;
-    return lang === 'zh' ? `/zh/${item}` : `/${item}`;
+    const path = item === 'home' ? '/' : `/${item}`;
+    return withTrailingSlash(lang === 'zh' ? `/zh${path}` : path);
   };
 
   const isActive = (item: NavItemKey) => {
@@ -141,6 +140,7 @@ export default function SiteHeader({ currentPath, lang, t, localizedPaths }: Sit
               <a
                 key={item.key}
                 href={href}
+                data-astro-prefetch="viewport"
                 className={`group/nav relative block px-2.5 py-2 transition-colors no-underline focus-ring ${
                   active ? 'text-accent' : 'hover:text-accent'
                 }`}

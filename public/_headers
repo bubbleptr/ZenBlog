@@ -45,6 +45,28 @@
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=86400
 
-# HTML 页面：不缓存，确保始终获取最新内容
-/*
-  Cache-Control: public, max-age=0, must-revalidate
+# Let the browser reuse prefetched navigation pages briefly. A catch-all
+# would also append a second max-age to hashed assets.
+/
+  Cache-Control: public, max-age=60, must-revalidate
+
+/blog/
+  Cache-Control: public, max-age=60, must-revalidate
+
+/photography/
+  Cache-Control: public, max-age=60, must-revalidate
+
+/about/
+  Cache-Control: public, max-age=60, must-revalidate
+
+/zh/
+  Cache-Control: public, max-age=60, must-revalidate
+
+/zh/blog/
+  Cache-Control: public, max-age=60, must-revalidate
+
+/zh/photography/
+  Cache-Control: public, max-age=60, must-revalidate
+
+/zh/about/
+  Cache-Control: public, max-age=60, must-revalidate
