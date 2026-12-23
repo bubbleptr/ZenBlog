@@ -31,6 +31,8 @@ export default defineConfig({
   site: 'https://kieran.build',
   // 纯静态输出，可直接部署到 Cloudflare Pages
   output: 'static',
+  // Expose astro:prefetch to the mobile menu and keep ClientRouter's link defaults.
+  prefetch: { prefetchAll: true },
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'zh'],

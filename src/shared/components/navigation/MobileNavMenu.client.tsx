@@ -1,3 +1,4 @@
+import { prefetch } from 'astro:prefetch';
 import { motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import ThemeToggle from '@/shared/components/theme/ThemeToggle.client';
@@ -24,10 +25,11 @@ export default function MobileNavMenu({
 }: MobileNavMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // 菜单打开时自动聚焦第一个链接
   useEffect(() => {
-    const firstLink = menuRef.current?.querySelector<HTMLElement>('a');
-    firstLink?.focus();
+    const links = menuRef.current?.querySelectorAll('a');
+    links?.[0]?.focus();
+    // After a body swap, Astro can miss links mounted later by the menu.
+    links?.forEach((link) => prefetch(link.href));
   }, []);
 
   // 焦点陷阱 + Escape 关闭
