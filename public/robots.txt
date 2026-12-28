@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kieran.build/sitemap.xml
+Sitemap: https://kieran.build/sitemap-index.xml
