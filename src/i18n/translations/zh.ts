@@ -7,6 +7,9 @@ export const zh = {
   'nav.about': '关于我',
   'nav.appearance': '外观',
 
+  'agents.description': '我在不同项目中共用的 AI 编程助手指令。',
+  'agents.download': '下载原文',
+
   // 首页
   'home.title': 'Kieran Zhang',
   'home.description': '欢迎来到我的数字花园！',

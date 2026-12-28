@@ -3,6 +3,9 @@
  * Minimal plain-text footer (DESIGN.md "Ma"): copyright + link row.
  * Server-rendered; the DevTools easter egg is the only script.
  */
+import { getLangFromUrl } from '@/i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
 const year = new Date().getFullYear();
 
 const LINKS = [
@@ -10,6 +13,7 @@ const LINKS = [
   { href: 'https://twitter.com/ninthbit_ai', label: 'Twitter', external: true },
   { href: 'mailto:hi@kieran.build', label: 'Email', external: false },
   { href: '/rss.xml', label: 'RSS', external: false },
+  { href: lang === 'zh' ? '/zh/agents/' : '/agents/', label: 'AGENTS.md', external: false },
 ];
 ---
 
@@ -18,7 +22,10 @@ const LINKS = [
     class="flex flex-col items-center gap-4 text-[0.8rem] text-zinc-500 sm:flex-row sm:justify-between dark:text-zinc-400"
   >
     <p class="m-0">© {year} Kieran Zhang</p>
-    <nav class="flex items-center gap-5" aria-label="Footer">
+    <nav
+      class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 min-[360px]:gap-x-5"
+      aria-label="Footer"
+    >
       {
         LINKS.map((link) => (
           <a
