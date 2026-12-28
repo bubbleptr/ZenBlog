@@ -1,5 +1,5 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "singleQuote": true,
-  "ignorePatterns": ["src/styles/misans-faces.generated.css"]
+  "ignorePatterns": ["src/styles/misans-faces.generated.css", "src/features/agents/instructions.md"]
 }

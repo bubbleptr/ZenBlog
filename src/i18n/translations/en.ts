@@ -7,6 +7,9 @@ export const en = {
   'nav.about': 'About',
   'nav.appearance': 'Appearance',
 
+  'agents.description': 'The instructions I give my coding agents across projects.',
+  'agents.download': 'Download',
+
   // Home
   'home.title': 'Kieran Zhang',
   'home.description': 'Welcome to my digital garden!',
