@@ -47,13 +47,13 @@ const socialLinks = getAboutSocialLinks();
 
   {/* Statement */}
   <p
-    class="mt-8 whitespace-pre-line text-base leading-7 text-ink"
+    class="mt-8 whitespace-pre-line text-base leading-7 text-pretty text-ink"
   >
     {t['about.identity.statement']}
   </p>
 
   {/* Contact links */}
-  <p class="mt-6 flex gap-5 text-[0.8rem] text-zinc-500 dark:text-zinc-400">
+  <p class="mt-6 flex gap-5 text-[0.8125rem] text-zinc-500 dark:text-zinc-400">
     {
       socialLinks.map((link) => (
         <a
@@ -87,7 +87,7 @@ const socialLinks = getAboutSocialLinks();
               ·
             </span>
             <span class="text-ink">{item.author}</span>
-            <span class="mt-0.5 block text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+            <span class="mt-0.5 block text-sm leading-6 text-pretty text-zinc-500 dark:text-zinc-400">
               {item.note}
             </span>
           </li>
@@ -99,7 +99,7 @@ const socialLinks = getAboutSocialLinks();
   {/* Life */}
   <section class="mt-14" aria-label={t['about.around.title']}>
     <p class="section-label">{t['about.around.title']}</p>
-    <p class="mt-4 text-base leading-7 text-ink">
+    <p class="mt-4 text-base leading-7 text-pretty text-ink">
       {t['about.around.body']}
     </p>
   </section>
@@ -108,14 +108,17 @@ const socialLinks = getAboutSocialLinks();
 <style>
   .section-label {
     font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 0.7rem;
+    font-size: var(--font-size-ui-xs);
+    letter-spacing: 0.06em;
     color: var(--color-ink-tertiary);
   }
 
   .about-link {
     color: inherit;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.18em;
+    text-decoration-skip-ink: auto;
     text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
     transition: color 150ms ease;
   }

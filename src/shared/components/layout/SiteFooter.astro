@@ -16,10 +16,10 @@ const LINKS = [
 
 <footer class="mx-auto max-w-content px-6 py-14">
   <div
-    class="flex flex-col items-center gap-4 text-[0.8rem] text-zinc-500 sm:flex-row sm:justify-between dark:text-zinc-400"
+    class="flex flex-col items-center gap-4 text-[0.8125rem] text-zinc-500 sm:flex-row sm:justify-between dark:text-zinc-400"
   >
     <p class="m-0 flex items-center gap-2">
-      <span>© {year}</span>
+      <span class="tabular-nums">© {year}</span>
       <span class="sr-only">Kieran Zhang</span>
       <Signature class="h-auto w-32 text-ink" aria-hidden="true" focusable="false" />
     </p>
@@ -46,7 +46,9 @@ const LINKS = [
   .foot-link {
     color: inherit;
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.18em;
+    text-decoration-skip-ink: auto;
     text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
     transition: color 150ms ease;
   }

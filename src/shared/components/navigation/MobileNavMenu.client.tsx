@@ -83,7 +83,7 @@ export default function MobileNavMenu({
       className="sm:hidden bg-paper relative z-50"
     >
       <div className="max-w-content mx-auto px-6 pb-4">
-        <nav aria-label="Primary" className="divide-y divide-line border-y border-line">
+        <nav aria-label="Primary" className="border-y border-line py-2">
           {items.map((item, i) => (
             <motion.a
               key={item.key}
@@ -92,7 +92,7 @@ export default function MobileNavMenu({
               initial={{ opacity: 0, x: -6 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.04, duration: 0.2, ease: 'easeOut' }}
-              className={`block py-4 text-lg transition-colors no-underline focus-ring ${
+              className={`block py-3 text-lg transition-colors no-underline focus-ring ${
                 item.active ? 'text-accent' : 'text-ink-secondary hover:text-accent'
               }`}
               aria-current={item.active ? 'page' : undefined}
@@ -105,7 +105,7 @@ export default function MobileNavMenu({
             initial={{ opacity: 0, x: -6 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: items.length * 0.04, duration: 0.2, ease: 'easeOut' }}
-            className="flex items-center justify-between py-2"
+            className="mt-2 flex items-center justify-between border-t border-line pt-3 pb-1"
           >
             <span className="text-sm text-ink-tertiary">{appearanceLabel}</span>
             <ThemeToggle

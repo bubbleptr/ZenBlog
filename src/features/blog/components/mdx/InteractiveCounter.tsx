@@ -11,7 +11,7 @@ export default function InteractiveCounter() {
         <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest">
           Interactive State
         </span>
-        <span className="font-heading text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+        <span className="font-heading text-2xl font-bold tabular-nums text-zinc-900 dark:text-zinc-100">
           Count: {count}
         </span>
       </div>

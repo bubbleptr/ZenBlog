@@ -1,6 +1,7 @@
 /**
- * Design System v3 "desk" faces. Both packages ship unicode-range
- * split woff2, so a page only fetches the chunks its glyphs need.
+ * Design System v3 "desk" faces. Import only the subsets actually rendered
+ * (latin + latin-ext for Spectral, latin for Shantell Sans) so Cyrillic and
+ * Vietnamese slices are never emitted into the build.
  *
  * - Spectral (OFL): display role + English reading serif. 400/600 for
  *   titles, 400-italic for prose emphasis.
@@ -8,8 +9,22 @@
  *   neat-annotations' native pairing. Notes are English on both locales,
  *   so no CJK hand fallback is shipped.
  */
-@import '@fontsource/spectral/400.css';
-@import '@fontsource/spectral/400-italic.css';
-@import '@fontsource/spectral/600.css';
-@import '@fontsource/shantell-sans/400.css';
-@import '@fontsource/shantell-sans/500.css';
+@import '@fontsource/spectral/latin-400.css';
+@import '@fontsource/spectral/latin-ext-400.css';
+@import '@fontsource/spectral/latin-400-italic.css';
+@import '@fontsource/spectral/latin-ext-400-italic.css';
+@import '@fontsource/spectral/latin-600.css';
+@import '@fontsource/spectral/latin-ext-600.css';
+@import '@fontsource/shantell-sans/latin-400.css';
+@import '@fontsource/shantell-sans/latin-500.css';
+
+/* Metric-matched fallback for Spectral (computed from Spectral 400 vs Georgia)
+   to minimize CLS during font swap. */
+@font-face {
+  font-family: 'Spectral Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 100.8%;
+  ascent-override: 105.06%;
+  descent-override: 45.93%;
+  line-gap-override: 0%;
+}

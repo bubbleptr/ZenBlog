@@ -60,4 +60,34 @@ describe('Chinese typeface', () => {
 
     expect(globalCss).not.toMatch(/:lang\(zh\) \.display-(xl|lg|md)/);
   });
+
+  test('pairs Spectral with a metric-matched Spectral Fallback to minimize layout shift', () => {
+    const deskFonts = readFileSync(new URL('./desk-fonts.css', import.meta.url), 'utf8');
+
+    expect(deskFonts).toContain("font-family: 'Spectral Fallback'");
+    expect(deskFonts).toContain('size-adjust:');
+    expect(deskFonts).toContain('ascent-override:');
+    expect(deskFonts).toContain('descent-override:');
+    expect(themeBlock('--font-serif-en-stack')).toContain("'Spectral', 'Spectral Fallback'");
+    expect(themeBlock('--font-display-stack')).toContain("'Spectral', 'Spectral Fallback'");
+  });
+
+  test('imports only latin/latin-ext subsets in desk-fonts and preloads Spectral 400 latin', () => {
+    const deskFonts = readFileSync(new URL('./desk-fonts.css', import.meta.url), 'utf8');
+
+    expect(deskFonts).toContain('@fontsource/spectral/latin-400.css');
+    expect(deskFonts).toContain('@fontsource/shantell-sans/latin-400.css');
+    expect(deskFonts).not.toMatch(/@fontsource\/(?:spectral|shantell-sans)\/\d+(?:-italic)?\.css/);
+    expect(baseHead).toContain('spectral-latin-400-normal.woff2');
+  });
+
+  test('enforces heading proximity reset and relative em sizing for inline code', () => {
+    const globalCss = readFileSync(new URL('./global.css', import.meta.url), 'utf8');
+
+    expect(globalCss).toContain('.prose :is(h2, h3, h4) + :is(p, ul, ol, pre, blockquote, table)');
+    expect(globalCss).toMatch(/\.prose code:not\(pre code\)\s*\{[^}]*font-size:\s*0\.875em;/);
+    expect(globalCss).toMatch(
+      /\.prose:lang\(en\) code:not\(pre code\)\s*\{[^}]*font-size:\s*0\.8125em;/,
+    );
+  });
 });

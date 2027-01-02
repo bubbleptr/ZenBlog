@@ -4,6 +4,7 @@ import "@/styles/neat-annotations.css";
 import "../styles/global.css";
 import "@/styles/misans.css";
 import "@/styles/desk-fonts.css";
+import spectralLatin400Url from "@fontsource/spectral/files/spectral-latin-400-normal.woff2?url";
 // 1. 引入 ClientRouter (Astro 5.0+)
 import { ClientRouter } from "astro:transitions";
 import OGMeta from "@/components/OGMeta.astro";
@@ -46,6 +47,13 @@ const { title, description, slug } = Astro.props;
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <!-- CDN：头像、摄影图片 -->
 <link rel="preconnect" href={CDN_ORIGIN} />
+<link
+  rel="preload"
+  href={spectralLatin400Url}
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
 <link
   rel="preload"
   href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"
