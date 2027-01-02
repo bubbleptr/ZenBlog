@@ -17,12 +17,13 @@
 
   /* 英文衬线字体栈（英文文章标题与正文）。
      与 display 同为 Spectral：屏幕阅读衬线，400/400-italic/600 自托管 */
-  --font-serif-en-stack: 'Spectral', Georgia, 'Times New Roman', serif;
+  --font-serif-en-stack: 'Spectral', 'Spectral Fallback', Georgia, 'Times New Roman', serif;
 
   /* 显示字体栈（v3 书桌：只担任标题角色，不进正文与导航）。
      Spectral：屏幕优先的衬线，中西文共用同一字族：拉丁字符走 Spectral，
      中文按字符回落宋体，中英文页面的同一串拉丁名字渲染一致 */
-  --font-display-stack: 'Spectral', 'Noto Serif SC', 'Source Han Serif SC', Georgia, serif;
+  --font-display-stack:
+    'Spectral', 'Spectral Fallback', 'Noto Serif SC', 'Source Han Serif SC', Georgia, serif;
 
   /* 手写字体栈（v3 书桌：只担任旁注角色，≤8 词、一图 ≤4 处）。
      Shantell Sans：neat-annotations 原生搭配；旁注全部写英文，无中文回落 */
@@ -67,10 +68,13 @@
   --font-size-display-lg: 1.75rem; /* 28px：页面标题 */
   --font-size-display-md: 1.25rem; /* 20px：栏目标题、项目卡名 */
 
-  /* UI 字号 */
-  --font-size-ui-xs: 0.75rem; /* 12px */
-  --font-size-ui-sm: 0.875rem; /* 14px */
-  --font-size-ui-md: 1rem; /* 16px */
+  /* UI 字号：小字端精细步进，避免散落非标小数 rem */
+  --font-size-ui-2xs: 0.6875rem; /* 11px：微型 mono 徽标与状态字 */
+  --font-size-ui-xs: 0.75rem; /* 12px：日期、图注、元信息 */
+  --font-size-ui-13: 0.8125rem; /* 13px：页脚、次级链接、辅助说明 */
+  --font-size-ui-sm: 0.875rem; /* 14px：导航、说明段、控件 */
+  --font-size-ui-15: 0.9375rem; /* 15px：紧凑列表标题 */
+  --font-size-ui-md: 1rem; /* 16px：正文 */
   --font-size-ui-lg: 1.125rem; /* 18px */
 
   /* 代码字号 */

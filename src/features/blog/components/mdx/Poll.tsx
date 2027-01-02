@@ -64,7 +64,7 @@ export default function Poll({ question, options }: PollProps) {
                   <motion.span
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="text-xs font-mono"
+                    className="text-xs font-mono tabular-nums"
                   >
                     {percent}%
                   </motion.span>
@@ -75,7 +75,7 @@ export default function Poll({ question, options }: PollProps) {
         })}
       </div>
       {voted !== null && (
-        <p className="text-center text-[10px] text-zinc-400 mt-4 font-mono uppercase tracking-wider">
+        <p className="text-center text-[10px] text-zinc-400 mt-4 font-mono uppercase tracking-wider tabular-nums">
           Total votes: {totalVotes}
         </p>
       )}

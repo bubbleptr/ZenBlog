@@ -26,11 +26,11 @@ src/
 | 场景 | 字体类型 | 字号 | 字重 | Tailwind 类 |
 |------|---------|------|------|-------------|
 | 文章大标题 (H1) | 中文 Noto Serif SC / 英文 Spectral | 40px | 700 | `font-article-title` / `font-serif-en` |
-| 正文中的标题 (H2/H3/H4) | 无衬线 | 26px | 400 | `font-heading` |
-| 正文段落 | 中文 MiSans / 英文衬线 | 16px | 400 | `font-body` |
-| 正文加粗 (strong/b) | 无衬线 | 17px | 400 | - |
-| UI 元素 | 无衬线 | 14-16px | 400-500 | `font-ui` |
-| 代码 | 等宽 | 14px | 400 | `font-mono` |
+| 正文中的标题 (H2/H3/H4) | 随正文字族 | 26 / 20 / 18px | 600 | - |
+| 正文段落 | 中文 MiSans / 英文 Spectral | 16px / 18px | 400 | `font-body` / `font-serif-en` |
+| 正文加粗 (strong/b) | 随正文字族 | 16px / 18px | 600 | - |
+| UI 元素 | 无衬线 | 11-16px | 400-500 | `font-ui` |
+| 代码 | 等宽 | 行内 0.875em（EN 0.8125em）/ 代码块 14px | 400 | `font-mono` |
 
 ## 字体栈配置
 
@@ -53,7 +53,7 @@ src/
 用于英文文章大标题与正文。
 
 ```css
---font-serif-en-stack: 'Spectral', Georgia, 'Times New Roman', serif;
+--font-serif-en-stack: 'Spectral', 'Spectral Fallback', Georgia, 'Times New Roman', serif;
 ```
 
 ### 等宽字体栈
@@ -84,13 +84,16 @@ src/
 |------|---------|------|
 | 文章大标题 | `--font-size-article-title` | 40px |
 | 正文标题 | `--font-size-prose-heading` | 26px |
-| 正文 | `--font-size-body` | 17px |
+| 正文（中文 / 英文） | `--font-size-body` / `--font-size-body-en` | 16px / 18px |
 | 正文大号 | `--font-size-body-lg` | 20px |
+| UI 2XS | `--font-size-ui-2xs` | 11px |
 | UI XS | `--font-size-ui-xs` | 12px |
+| UI 13 | `--font-size-ui-13` | 13px |
 | UI SM | `--font-size-ui-sm` | 14px |
+| UI 15 | `--font-size-ui-15` | 15px |
 | UI MD | `--font-size-ui-md` | 16px |
 | UI LG | `--font-size-ui-lg` | 18px |
-| 代码 | `--font-size-code` | 14px |
+| 代码块 | `--font-size-code` | 14px |
 
 ## 使用指南
 
@@ -179,7 +182,9 @@ Tailwind 会自动生成 `font-custom` 工具类。
 - 只引入 Regular / Medium / Semibold / Bold 四档；`scripts/sync-misans-css.mjs` 把 Xiaomi 光学字重 330/380/520/630 写成 400/500/600/700。升级 `misans` 后重跑该脚本。
 - `@font-face` 按 Google Fonts 的 CJK unicode-range 切片，浏览器只下载当前页用到的汉字块。
 - Latin 面保留，界面西文也走 MiSans。
-- 中文衬线走 Google Fonts 的 Noto Serif SC（400 标题/导语、700 文章大标题）；西文衬线统一为自托管的 Spectral（400/400-italic/600，`src/styles/desk-fonts.css`）。
+- 正文底线字重为 400（`font-synthesis: style` 禁止伪粗体）；正文中的标题紧跟块级元素（`.prose :is(h2, h3, h4) + ...`）清零顶部外边距以保持「上疏下密」的邻近分组。
+- 中文衬线走 Google Fonts 的 Noto Serif SC（400 标题/导语、700 文章大标题）；西文衬线统一为自托管的 Spectral（`latin` + `latin-ext` 子集 400/400-italic/600，`src/styles/desk-fonts.css`），并通过 `Spectral Fallback`（`size-adjust` / `ascent-override` / `descent-override`）对齐 Georgia 度量，首屏在 `BaseHead.astro` 预加载 `spectral-latin-400-normal.woff2`。
+- 手写角色 Shantell Sans 仅引入 `latin` 子集（400/500），不打包未使用的西里尔文与越南文切片。
 
 ## 参考资料
 

@@ -152,6 +152,11 @@
 
   html {
     scroll-behavior: smooth;
+    /* Prevent faux bold globally (missing weights surface immediately) while
+       keeping style synthesis so CJK italics can still slant. */
+    font-synthesis: style;
+    font-kerning: normal;
+    font-optical-sizing: auto;
   }
 
   body {
@@ -242,10 +247,13 @@ body {
 
   /* 中文正文与英文一样左对齐，不用 justify：正文中英混排，行尾放不下的英文词或
      行内代码整体换行后，justify 会把剩余宽度摊到前面每个汉字之间，字距被明显拉开
-     （手机上单行可空出 100px+）。break-word 兜底超长 URL，避免溢出 */
-  [lang='zh'] .prose p,
-  [lang='zh'] .prose li {
+     （手机上单行可空出 100px+）。break-word 对中英文都兜底超长 URL，避免溢出 */
+  .prose :is(p, li, blockquote) {
     overflow-wrap: break-word;
+  }
+
+  .article-prose > :first-child {
+    margin-top: 0;
   }
 
   /* 分组关系（proximity）：引导段和它引出的代码块/列表/引用互相靠拢——
@@ -274,7 +282,9 @@ body {
     font-family: var(--font-article-title);
     font-size: var(--font-size-article-title);
     font-weight: var(--font-weight-bold); /* 700 */
-    line-height: var(--line-height-tight);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
     color: var(--color-ink-strong);
     margin-top: 0;
     margin-bottom: 2rem;
@@ -284,7 +294,8 @@ body {
     font-family: var(--font-article-title-en);
   }
 
-  /* 正文中的标题：随正文字族（英文衬线/中文黑体），600 字重拉开层级 */
+  /* 正文中的标题：随正文字族（英文衬线/中文黑体），600 字重拉开层级。
+     紧随标题之后的首个块级元素清掉顶部外边距，保证标题「上疏下密」的邻近分组 */
   .prose h2 {
     position: relative;
     scroll-margin-top: 6rem;
@@ -292,10 +303,11 @@ body {
     font-size: var(--font-size-prose-heading);
     font-weight: var(--font-weight-semibold); /* 600 */
     text-wrap: balance;
-    line-height: var(--line-height-tight);
+    line-height: 1.25;
+    letter-spacing: -0.018em;
     color: var(--color-ink-strong);
     margin-top: 3rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.875rem;
   }
 
   .prose h3 {
@@ -305,10 +317,11 @@ body {
     font-size: 1.25rem; /* 20px */
     font-weight: var(--font-weight-semibold);
     text-wrap: balance;
-    line-height: var(--line-height-tight);
+    line-height: 1.3;
+    letter-spacing: -0.012em;
     color: var(--color-ink-strong);
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+    margin-top: 2.25rem;
+    margin-bottom: 0.625rem;
   }
 
   .prose h4 {
@@ -318,10 +331,23 @@ body {
     font-size: 1.125rem; /* 18px */
     font-weight: var(--font-weight-semibold);
     text-wrap: balance;
-    line-height: var(--line-height-tight);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
     color: var(--color-ink-strong);
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose :is(h2, h3, h4) + :is(p, ul, ol, pre, blockquote, table) {
+    margin-top: 0;
+  }
+
+  .prose h2 + h3 {
+    margin-top: 1rem;
+  }
+
+  .prose h3 + h4 {
+    margin-top: 0.75rem;
   }
 
   .prose .heading-anchor {
@@ -393,11 +419,17 @@ body {
     }
   }
 
-  /* 链接 */
+  /* 链接：比例偏移、避让下伸笔画 */
   .prose a {
-    @apply underline underline-offset-2 decoration-zinc-400/60 dark:decoration-zinc-500/70 transition-colors;
-
     color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklch, currentColor 35%, transparent);
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.18em;
+    text-decoration-skip-ink: auto;
+    transition:
+      color 150ms ease,
+      text-decoration-color 150ms ease;
   }
 
   .prose a:hover {
@@ -412,6 +444,10 @@ body {
 
   .prose ul > li {
     @apply my-2;
+  }
+
+  .prose ul > li::marker {
+    color: var(--color-ink-tertiary);
   }
 
   /* 松散列表（Markdown 项间空行）会把每项包进 <p>，段落的 1.25em 外边距穿过
@@ -435,31 +471,31 @@ body {
     @apply my-2;
   }
 
+  .prose ol > li::marker {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink-secondary);
+  }
+
   /* 嵌套列表 */
   .prose li > ul,
   .prose li > ol {
     @apply my-2;
   }
 
-  /* 引用块 */
+  /* 引用块：细竖线 + 微缩一档的字号构成安静缩进，不再强制注入中式引号 */
   .prose blockquote {
-    @apply border-l-4 border-zinc-300 dark:border-zinc-600 pl-4 my-6;
-
+    @apply border-l-2 border-line pl-5 pr-2 my-6;
+    font-size: 0.9375em;
     color: var(--color-ink-secondary);
-
     font-style: normal;
   }
 
   .prose blockquote p {
-    @apply my-0;
+    margin-block: 0;
   }
 
-  .prose blockquote p:first-of-type::before {
-    content: '“';
-  }
-
-  .prose blockquote p:last-of-type::after {
-    content: '”';
+  .prose blockquote p + p {
+    margin-top: 0.75em;
   }
 
   /* 水平线 — Vercel 风格虚线分割 */
@@ -485,14 +521,24 @@ body {
     );
   }
 
-  /* 行内代码 */
+  /* 行内代码：用相对 em 跟随宿主字号（标题、正文、14px 表格各自协调），
+     边框与底色走墨透明度以便同时适配纸面、卡片与引用块 */
   .prose code:not(pre code) {
-    @apply bg-zinc-100 dark:bg-zinc-800 border border-line rounded-md px-1.5 py-0.5;
     font-family: var(--font-mono);
-    font-size: var(--font-size-code);
+    font-size: 0.875em;
     font-weight: var(--font-weight-normal);
     line-height: var(--line-height-normal);
+    padding: 0.12em 0.36em;
+    border-radius: 0.3em;
+    background: color-mix(in oklch, var(--color-ink) 5%, transparent);
+    border: 1px solid color-mix(in oklch, var(--color-ink) 10%, transparent);
     color: var(--color-ink);
+  }
+
+  .prose:lang(en) code:not(pre code) {
+    /* Spectral's x-height (~0.45em) is smaller than MiSans (~0.53em),
+       so inline mono needs a smaller relative factor to match visually. */
+    font-size: 0.8125em;
   }
 
   /* 移除行内代码前后的反引号 */
@@ -552,6 +598,7 @@ body {
   .prose pre code {
     @apply border-0 p-0 rounded-none;
     font-size: var(--font-size-code);
+    line-height: 1.65;
   }
 
   /* 代码块 Mac 窗口风格 - 红黄绿三个点（与 DemoBrowser 同用 red/amber/emerald-400） */
@@ -678,6 +725,8 @@ body {
   /* 表格 */
   .prose table {
     @apply w-full text-left my-8 text-sm;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.55;
   }
 
   .prose thead {
@@ -697,6 +746,61 @@ body {
 
   .prose tbody tr:last-child td {
     @apply border-b-0;
+  }
+
+  /* 上下标（脚注与指数不撑开行距） */
+  .prose sup,
+  .prose sub {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+
+  .prose sup {
+    top: -0.45em;
+  }
+
+  .prose sub {
+    bottom: -0.25em;
+  }
+
+  /* 按键标注 */
+  .prose kbd {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    line-height: 1.2;
+    padding: 0.14em 0.42em;
+    border-radius: 0.3em;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    box-shadow: inset 0 -1px 0 color-mix(in oklch, var(--color-ink) 12%, transparent);
+    color: var(--color-ink-strong);
+  }
+
+  /* 缩写说明 */
+  .prose abbr[title] {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.18em;
+    cursor: help;
+  }
+
+  /* 文章插图与图注 */
+  .prose figure {
+    margin-block: 2rem;
+  }
+
+  .prose figure img {
+    margin-block: 0;
+  }
+
+  .prose figcaption {
+    margin-top: 0.5rem;
+    font-size: var(--font-size-ui-xs);
+    line-height: 1.5;
+    color: var(--color-ink-tertiary);
+    text-align: center;
+    text-wrap: pretty;
   }
 
   /* 斜体 */
@@ -798,19 +902,23 @@ body {
   .display-md {
     font-family: var(--font-display);
     font-weight: var(--font-weight-normal);
-    line-height: 1.15;
-    letter-spacing: -0.01em;
     text-wrap: balance;
     color: var(--color-ink-strong);
   }
   .display-xl {
     font-size: var(--font-size-display-xl);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
   }
   .display-lg {
     font-size: var(--font-size-display-lg);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
   }
   .display-md {
     font-size: var(--font-size-display-md);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
   }
 
   /* 手写旁注（v3 书桌 §3.2）：只担任旁注角色，≤8 词。颜色是墨次级或朱砂，

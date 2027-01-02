@@ -159,7 +159,10 @@ export function HookSidebar({
       {label && (
         <span
           data-slot="hook-sidebar-label"
-          className="pb-3 pl-0.5 pr-2 text-sm font-medium tracking-wide text-ink uppercase"
+          className={cn(
+            'pb-3 pl-0.5 pr-2 text-xs font-medium text-ink-tertiary',
+            /[\u4e00-\u9fff]/.test(label) ? 'tracking-[0.06em]' : 'uppercase tracking-[0.09em]',
+          )}
         >
           {label}
         </span>

@@ -207,7 +207,8 @@ const isDeck = n >= 3;
     margin-left: auto;
     flex-shrink: 0;
     font-family: var(--font-mono);
-    font-size: 0.65rem;
+    font-size: var(--font-size-ui-2xs);
+    letter-spacing: 0.04em;
     color: var(--color-accent);
   }
   .deck-more {
@@ -225,6 +226,7 @@ const isDeck = n >= 3;
     margin: 0 6px 6px;
     font-size: 0.8125rem;
     line-height: 1.5;
+    text-wrap: pretty;
     color: var(--color-ink-secondary);
   }
   .deck-cta {
