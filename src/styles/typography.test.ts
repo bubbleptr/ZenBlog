@@ -90,4 +90,34 @@ describe('Chinese typeface', () => {
       /\.prose:lang\(en\) code:not\(pre code\)\s*\{[^}]*font-size:\s*0\.8125em;/,
     );
   });
+
+  test('scales display-xl and display-lg fluidly across mobile and desktop without locale overrides', () => {
+    const globalCss = readFileSync(new URL('./global.css', import.meta.url), 'utf8');
+
+    expect(globalCss).toMatch(/\.display-xl\s*\{[^}]*clamp\(/);
+    expect(globalCss).toMatch(/\.display-lg\s*\{[^}]*clamp\(/);
+    expect(globalCss).not.toMatch(/:lang\(zh\) \.display-(xl|lg|md)/);
+  });
+
+  test('keeps DarkroomLightbox EXIF labels at >= 11px without Chinese uppercase', () => {
+    const lightbox = readFileSync(
+      new URL('../features/photography/components/DarkroomLightbox.client.tsx', import.meta.url),
+      'utf8',
+    );
+
+    expect(lightbox).toContain("lang === 'zh'");
+    expect(lightbox).toContain('text-[11px]');
+    expect(lightbox).not.toContain('text-[10px]');
+  });
+
+  test('uses display-lg and en dash for year spans in BookshelfStage', () => {
+    const shelf = readFileSync(
+      new URL('../features/photography/components/BookshelfStage.client.tsx', import.meta.url),
+      'utf8',
+    );
+
+    expect(shelf).toContain('<h1 className="display-lg">');
+    expect(shelf).toContain('`${min}–${max}`');
+    expect(shelf).not.toContain('`${min} — ${max}`');
+  });
 });

@@ -74,7 +74,11 @@ function renderHalfPageContent(
     if (side === 'left') {
       return (
         <div className="flex h-full flex-col justify-between p-[11%] text-zinc-900 dark:text-zinc-100">
-          <div className="flex items-baseline justify-between font-mono text-[10px] tracking-[0.12em] text-zinc-400 dark:text-zinc-500">
+          <div
+            className={`flex items-baseline justify-between font-mono text-[11px] text-zinc-400 dark:text-zinc-500 ${
+              lang === 'zh' ? 'tracking-[0.06em]' : 'tracking-[0.09em]'
+            }`}
+          >
             <span
               className={`font-display text-xs tracking-normal text-zinc-600 dark:text-zinc-300 ${
                 lang === 'en' ? 'italic' : ''
@@ -82,7 +86,7 @@ function renderHalfPageContent(
             >
               {lang === 'zh' ? '摄影集' : 'Photobook'}
             </span>
-            <span>Nº {padTwo(book.issue)}</span>
+            <span className="tabular-nums">Nº {padTwo(book.issue)}</span>
           </div>
 
           <div className="my-auto py-4">
@@ -91,7 +95,7 @@ function renderHalfPageContent(
                 {book.secondaryTitle}
               </p>
             )}
-            <h1 className="font-display text-[clamp(1.6rem,3.4vw,3.1rem)] font-normal leading-[1.06] tracking-[-0.02em] text-zinc-900 dark:text-zinc-100">
+            <h1 className="font-display text-[clamp(1.6rem,3.4vw,3.1rem)] font-normal leading-[1.06] tracking-[-0.02em] text-balance text-zinc-900 dark:text-zinc-100">
               {book.title}
             </h1>
             <p className="mt-3 font-mono text-[11px] tracking-[0.06em] text-zinc-500 dark:text-zinc-400 tabular-nums">
@@ -104,7 +108,7 @@ function renderHalfPageContent(
               <p className="font-display text-sm text-zinc-700 dark:text-zinc-300">{book.theme}</p>
             )}
             {book.note && (
-              <p className="line-clamp-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="line-clamp-3 text-xs leading-relaxed text-pretty text-zinc-500 dark:text-zinc-400">
                 {book.note}
               </p>
             )}
@@ -146,7 +150,7 @@ function renderHalfPageContent(
     return (
       <div className="relative h-full w-full">
         <span
-          className={`absolute bottom-[6%] font-display text-[11px] italic text-zinc-400 dark:text-zinc-500 ${
+          className={`absolute bottom-[6%] font-display text-[11px] italic text-zinc-400 dark:text-zinc-500 tabular-nums ${
             side === 'left' ? 'left-[8%]' : 'right-[8%]'
           }`}
         >
@@ -203,7 +207,7 @@ function renderHalfPageContent(
       </button>
 
       {item.photo.caption && (
-        <p className="mt-3 max-w-[82%] text-center text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <p className="mt-3 max-w-[82%] text-center text-xs leading-relaxed text-pretty text-zinc-500 dark:text-zinc-400">
           {item.photo.caption}
         </p>
       )}
@@ -535,7 +539,7 @@ export default function BookReader({
                     {book.secondaryTitle}
                   </p>
                 )}
-                <h1 className="font-display text-3xl font-normal leading-tight text-zinc-900 dark:text-zinc-100">
+                <h1 className="font-display text-3xl font-normal leading-tight text-balance text-zinc-900 dark:text-zinc-100">
                   {book.title}
                 </h1>
                 <p className="mt-2 font-mono text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
@@ -549,7 +553,7 @@ export default function BookReader({
                   </p>
                 )}
                 {book.note && (
-                  <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  <p className="text-xs leading-relaxed text-pretty text-zinc-500 dark:text-zinc-400">
                     {book.note}
                   </p>
                 )}
@@ -606,7 +610,7 @@ export default function BookReader({
             <RiArrowLeftLine size={15} />
           </button>
           <span className="text-zinc-700 dark:text-zinc-200">
-            {padTwo(currentSpread?.leftPageNumber ?? 1)}-
+            {padTwo(currentSpread?.leftPageNumber ?? 1)}–
             {padTwo(currentSpread?.rightPageNumber ?? 2)} / {padTwo(totalPages)}
           </span>
           <button
@@ -662,12 +666,14 @@ export default function BookReader({
           <div className="mx-auto max-w-5xl px-6 py-8 sm:py-12">
             <div className="mb-8 flex items-center justify-between border-b border-line pb-4">
               <div>
-                <p className="font-mono text-[11px] tracking-[0.08em] text-ink-tertiary">
+                <p
+                  className={`font-mono text-[11px] text-ink-tertiary ${
+                    lang === 'zh' ? 'tracking-[0.06em]' : 'tracking-[0.08em]'
+                  }`}
+                >
                   Nº {padTwo(book.issue)} · {book.title}
                 </p>
-                <h2 className="mt-1 font-display text-2xl text-ink-strong">
-                  {t['photography.reader.index']}
-                </h2>
+                <h2 className="mt-1 display-md">{t['photography.reader.index']}</h2>
               </div>
               <button
                 type="button"

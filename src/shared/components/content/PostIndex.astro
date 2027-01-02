@@ -70,7 +70,7 @@ const formatDay = (date: Date) =>
                 >
                   <span class="flex min-w-0 items-baseline gap-2">
                     <span
-                      class="post-title text-[0.9375rem] leading-relaxed text-zinc-900 transition-[color,transform] duration-200 ease-out dark:text-zinc-100"
+                      class="post-title text-[0.9375rem] leading-[1.5] text-pretty text-ink-strong transition-[color,transform] duration-200 ease-out"
                       style={`view-transition-name: ${vtName(post.slug)}`}
                     >
                       {post.data.title}
@@ -143,6 +143,7 @@ const formatDay = (date: Date) =>
     flex-shrink: 0;
     font-family: var(--font-mono, ui-monospace, monospace);
     font-size: var(--font-size-ui-2xs);
+    letter-spacing: 0.04em;
     line-height: 1;
     padding: 0.1875rem 0.3125rem;
     border: 1px solid var(--color-line);
