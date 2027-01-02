@@ -105,6 +105,10 @@ export default function DarkroomLightbox({
       : undefined;
   const capturedDate = formatPhotoTimestamp(current.shotDate, lang);
   const locationText = current.location ?? bookLocation;
+  const dtClass =
+    lang === 'zh'
+      ? 'font-mono text-[11px] tracking-[0.06em] text-zinc-500 dark:text-zinc-400'
+      : 'font-mono text-[11px] uppercase tracking-[0.09em] text-zinc-500 dark:text-zinc-400';
 
   const hasSidebarData = Boolean(
     capturedDate ||
@@ -129,7 +133,9 @@ export default function DarkroomLightbox({
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0 font-mono text-[11px] tracking-[0.06em] text-zinc-400">
             <span className="truncate">{current.title ?? bookTitle}</span>
-            {capturedDate && <span className="ml-3 text-zinc-500">{capturedDate}</span>}
+            {capturedDate && (
+              <span className="ml-3 text-zinc-500 tabular-nums">{capturedDate}</span>
+            )}
           </div>
 
           <button
@@ -215,30 +221,26 @@ export default function DarkroomLightbox({
             </span>
           </div>
 
-          <dl className="space-y-4 text-xs">
+          <dl className="space-y-5 text-xs">
             {capturedDate && (
-              <div className="border-b border-black/8 pb-3 dark:border-white/8">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
-                  {t['photography.exif.time']}
-                </dt>
-                <dd className="mt-1 font-mono text-zinc-800 dark:text-zinc-200">{capturedDate}</dd>
+              <div>
+                <dt className={dtClass}>{t['photography.exif.time']}</dt>
+                <dd className="mt-1 font-mono text-zinc-800 dark:text-zinc-200 tabular-nums">
+                  {capturedDate}
+                </dd>
               </div>
             )}
 
             {locationText && (
-              <div className="border-b border-black/8 pb-3 dark:border-white/8">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
-                  {t['photography.exif.location']}
-                </dt>
+              <div>
+                <dt className={dtClass}>{t['photography.exif.location']}</dt>
                 <dd className="mt-1 text-zinc-800 dark:text-zinc-200">{locationText}</dd>
               </div>
             )}
 
             {(cameraLine || current.exif?.lens) && (
-              <div className="border-b border-black/8 pb-3 dark:border-white/8">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
-                  {t['photography.exif.cameraAndLens']}
-                </dt>
+              <div>
+                <dt className={dtClass}>{t['photography.exif.cameraAndLens']}</dt>
                 <dd className="mt-1 space-y-0.5 font-mono text-zinc-800 dark:text-zinc-200">
                   {cameraLine && <div>{cameraLine}</div>}
                   {current.exif?.lens && (
@@ -249,14 +251,12 @@ export default function DarkroomLightbox({
             )}
 
             {exposureParts.length > 0 && (
-              <div className="border-b border-black/8 pb-3 dark:border-white/8">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
-                  {t['photography.exif.exposure']}
-                </dt>
+              <div>
+                <dt className={dtClass}>{t['photography.exif.exposure']}</dt>
                 <dd className="mt-1.5 grid grid-cols-2 gap-y-2 font-mono text-zinc-800 dark:text-zinc-200 tabular-nums">
                   {current.exif?.focalLength && (
                     <div>
-                      <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">
+                      <span className="mb-0.5 block text-[11px] text-zinc-500 dark:text-zinc-400">
                         {t['photography.exif.focalLength']}
                       </span>
                       {current.exif.focalLength}
@@ -264,7 +264,7 @@ export default function DarkroomLightbox({
                   )}
                   {current.exif?.aperture && (
                     <div>
-                      <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">
+                      <span className="mb-0.5 block text-[11px] text-zinc-500 dark:text-zinc-400">
                         {t['photography.exif.aperture']}
                       </span>
                       {current.exif.aperture}
@@ -272,7 +272,7 @@ export default function DarkroomLightbox({
                   )}
                   {current.exif?.shutterSpeed && (
                     <div>
-                      <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">
+                      <span className="mb-0.5 block text-[11px] text-zinc-500 dark:text-zinc-400">
                         {t['photography.exif.shutter']}
                       </span>
                       {current.exif.shutterSpeed}
@@ -280,7 +280,7 @@ export default function DarkroomLightbox({
                   )}
                   {current.exif?.iso && (
                     <div>
-                      <span className="block text-[10px] text-zinc-500 dark:text-zinc-400">
+                      <span className="mb-0.5 block text-[11px] text-zinc-500 dark:text-zinc-400">
                         {t['photography.exif.iso']}
                       </span>
                       {current.exif.iso}
@@ -291,10 +291,8 @@ export default function DarkroomLightbox({
             )}
 
             {dimensions && (
-              <div className="border-b border-black/8 pb-3 dark:border-white/8">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
-                  {t['photography.exif.dimensions']}
-                </dt>
+              <div>
+                <dt className={dtClass}>{t['photography.exif.dimensions']}</dt>
                 <dd className="mt-1 font-mono text-zinc-800 dark:text-zinc-200 tabular-nums">
                   {dimensions}
                 </dd>
@@ -303,10 +301,8 @@ export default function DarkroomLightbox({
 
             {current.caption && (
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 dark:text-zinc-400">
-                  {t['photography.exif.note']}
-                </dt>
-                <dd className="mt-1 leading-relaxed text-zinc-700 dark:text-zinc-300">
+                <dt className={dtClass}>{t['photography.exif.note']}</dt>
+                <dd className="mt-1 leading-relaxed text-pretty text-zinc-700 dark:text-zinc-300">
                   {current.caption}
                 </dd>
               </div>

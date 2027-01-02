@@ -54,7 +54,7 @@ export default function LanguageSwitcher({
   };
 
   return (
-    <div className="flex items-center gap-2 text-sm font-medium">
+    <div className="flex items-center gap-2 text-sm font-medium tracking-[0.04em]">
       {renderLanguage('en', 'EN')}
       <span className="text-zinc-300 dark:text-zinc-700">/</span>
       {renderLanguage('zh', 'ZH')}

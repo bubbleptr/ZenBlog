@@ -111,9 +111,9 @@ const notes = {
   </nav>
 
   {/* Writing index, grouped by year */}
-  <section class="mt-16">
+  <section class="mt-20">
     <h2 class="display-md">{translate('home.writing')}</h2>
-    <div class="mt-5">
+    <div class="mt-4">
       <PostIndex posts={homePosts} lang={lang} />
     </div>
     {
@@ -129,7 +129,7 @@ const notes = {
       of the reading column; the label above stays on it. */}
   {
     projects.length > 0 && (
-      <section class="mt-16">
+      <section class="mt-20">
         <h2 class="display-md">{translate('home.projects')}</h2>
         <div class="deck-breakout mt-3">
           <ProjectDeck projects={projects} href={projectHref} />
@@ -316,6 +316,9 @@ const notes = {
       width: auto;
       text-align: left;
     }
+    .ann-nav p + p {
+      margin-top: 0.75rem;
+    }
     .ann-nav .ann::before,
     .ann-nav .ann::after {
       display: none;
@@ -343,7 +346,9 @@ const notes = {
   }
   .view-all:hover {
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-decoration-thickness: from-font;
+    text-underline-offset: 0.2em;
+    text-decoration-skip-ink: auto;
   }
 
   .group:hover .post-title {

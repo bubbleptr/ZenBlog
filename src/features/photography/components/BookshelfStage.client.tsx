@@ -65,7 +65,7 @@ export default function BookshelfStage({ books, bookBaseHref, lang, t }: Bookshe
     const years = books.map((book) => new Date(book.dateRangeStart).getUTCFullYear());
     const min = Math.min(...years);
     const max = Math.max(...years);
-    return min === max ? String(min) : `${min} — ${max}`;
+    return min === max ? String(min) : `${min}–${max}`;
   }, [books]);
 
   const applyPoseToNode = useCallback((node: HTMLAnchorElement | null, pose: BookPose) => {
@@ -199,13 +199,7 @@ export default function BookshelfStage({ books, bookBaseHref, lang, t }: Bookshe
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 text-ink-strong">
           <PublicationMark className="text-ink-secondary" />
-          <h1
-            className={`font-display text-2xl tracking-tight sm:text-[1.75rem] ${
-              lang === 'en' ? 'italic' : ''
-            }`}
-          >
-            {lang === 'zh' ? '摄影集' : 'Photography'}
-          </h1>
+          <h1 className="display-lg">{lang === 'zh' ? '摄影集' : 'Photography'}</h1>
         </div>
 
         <div className="hidden items-center gap-5 md:flex" role="tablist" aria-label="View mode">
@@ -216,7 +210,7 @@ export default function BookshelfStage({ books, bookBaseHref, lang, t }: Bookshe
             onClick={() => setViewMode('shelf')}
             className={`min-h-11 cursor-pointer border-0 bg-transparent px-1 font-mono text-xs tracking-[0.06em] transition-colors ${
               viewMode === 'shelf'
-                ? 'text-ink-strong underline decoration-1 underline-offset-8'
+                ? 'text-ink-strong underline decoration-[1.5px] underline-offset-[0.45em] [text-decoration-skip-ink:auto]'
                 : 'text-ink-tertiary hover:text-ink-secondary'
             }`}
           >
@@ -229,7 +223,7 @@ export default function BookshelfStage({ books, bookBaseHref, lang, t }: Bookshe
             onClick={() => setViewMode('catalog')}
             className={`min-h-11 cursor-pointer border-0 bg-transparent px-1 font-mono text-xs tracking-[0.06em] transition-colors ${
               viewMode === 'catalog'
-                ? 'text-ink-strong underline decoration-1 underline-offset-8'
+                ? 'text-ink-strong underline decoration-[1.5px] underline-offset-[0.45em] [text-decoration-skip-ink:auto]'
                 : 'text-ink-tertiary hover:text-ink-secondary'
             }`}
           >
@@ -331,7 +325,7 @@ export default function BookshelfStage({ books, bookBaseHref, lang, t }: Bookshe
                       {/* Upper-left editorial title block */}
                       <div className="relative z-10 mt-5 mb-auto">
                         <h2
-                          className={`font-display text-[1.7rem] font-normal leading-[1.08] tracking-[-0.02em] ${inkPrimary}`}
+                          className={`font-display text-[1.7rem] font-normal leading-[1.08] tracking-[-0.02em] text-balance ${inkPrimary}`}
                         >
                           {book.title}
                         </h2>
@@ -345,7 +339,7 @@ export default function BookshelfStage({ books, bookBaseHref, lang, t }: Bookshe
                       {/* Bottom cover corners */}
                       <div className="relative z-10 flex items-end justify-between gap-2 pt-4">
                         <span
-                          className={`font-mono text-[10px] tracking-[0.04em] tabular-nums ${inkBottomMuted}`}
+                          className={`font-mono text-[11px] tracking-[0.04em] tabular-nums ${inkBottomMuted}`}
                         >
                           {book.dateRangeLabel}
                         </span>
@@ -412,13 +406,15 @@ export default function BookshelfStage({ books, bookBaseHref, lang, t }: Bookshe
                         {book.photoCount} {t['photography.reader.photosCount']}
                       </span>
                     </div>
-                    <h2 className="mt-1 font-display text-xl text-ink-strong transition-colors group-hover:text-accent">
+                    <h2 className="mt-1 font-display text-xl leading-[1.25] tracking-[-0.01em] text-balance text-ink-strong transition-colors group-hover:text-accent">
                       {book.title}
                     </h2>
                     {book.secondaryTitle && (
-                      <p className="text-xs text-ink-secondary">{book.secondaryTitle}</p>
+                      <p className="mt-0.5 text-xs text-ink-secondary">{book.secondaryTitle}</p>
                     )}
-                    {book.theme && <p className="mt-2 text-xs text-ink-secondary">{book.theme}</p>}
+                    {book.theme && (
+                      <p className="mt-2.5 text-xs text-pretty text-ink-secondary">{book.theme}</p>
+                    )}
                   </div>
 
                   <p className="mt-3 font-mono text-[11px] text-ink-tertiary tabular-nums">
@@ -448,7 +444,7 @@ export default function BookshelfStage({ books, bookBaseHref, lang, t }: Bookshe
             </div>
           ) : (
             <div className="space-y-0.5">
-              <p className="text-sm text-ink-secondary">{t['photography.subtitle']}</p>
+              <p className="text-sm text-pretty text-ink-secondary">{t['photography.subtitle']}</p>
               {yearSpan && (
                 <p className="font-mono text-[11px] text-ink-tertiary tabular-nums">{yearSpan}</p>
               )}
